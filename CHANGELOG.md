@@ -27,6 +27,11 @@ the reference implementations may change incompatibly at any time.
   its built-in `stf` language instead of the hand-written tokenizer formerly in
   `website/lib/highlight.ts` (now a thin wrapper). The previous panel palette is preserved
   through `--sh-*` variables scoped to `.codeblock`/`.pg-output` in `website/app/global.css`.
+- **Site footer replaced with the shared ES-Runtime footer** — the AFW migration left the
+  footer on the pre-AFW `otfw-footer` classes, so it lost the theme's dark shell and inner-row
+  layout. It is now the same component as the ES-Runtime site (`afwd-footer` shell, org logo
+  and CC0 licence, centered Organization policies link, Built with AFW badge in
+  `website/components/BuiltWithBadge.tsx`); the old `otfw-footer` CSS is removed.
 - **Geometry is now generic coordinate geometry** — `doc/spec.md` §3/§10.6, `website/app/docs/data-model` and `constructors`, and all reference implementations (`ref-impl/js`, `ref-impl/python`, `ref-impl/rust`, `ref-impl/go`) treat `Geometry` as arbitrary `[x, y]` (screen/UI, CAD, game, geo) with no WGS84/EPSG:4326 or lon/lat assumption, no baked CRS, and spec note `parse(serialize(v))≡v` with no quantization.
 - **JSON interchange `infer` removed; `toGeo` only** — `ref-impl/js`, `ref-impl/python`, `ref-impl/rust`, `ref-impl/go` no longer infer `Geometry` from plain GeoJSON objects (`fromJSON({type,coordinates})` stays `Object`). GeoJSON is produced one-way via `toJSON(geometry)` / `toGeoJSON(geometry)` / `toGeo(geometry)` (`ToGeoJSON`/`ToGeo`/`to_geo`), `doc/spec.md` §13.7 interoperability note updated, site docs regenerated via `bun website/scripts/gen-spec.ts` (4 docs, 114 sections).
 

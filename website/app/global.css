@@ -507,97 +507,133 @@ body {
 
 /* Org footer ------------------------------------------------------------- */
 
-/* The footer is dark in both themes, so it reads as the base the site stands on rather than as
- * one more band of page. Redefining the tokens on the shell rather than restyling each piece
- * means the org row, the license and the links all follow, including the theme's own rules for
- * `.otfw-footer` and `.otfw-footer-inner` — a custom property set on an element resolves for
- * that element's own declarations too. The values are the docs theme's dark palette verbatim,
- * so the footer matches the site in dark mode instead of being a second, nearby dark. */
-.otfw-footer {
-  --afw-bg-surface: #0b1220;
-  --afw-text: #e2e8f0;
-  --afw-text-muted: #94a3b8;
-  --afw-border: #1e293b;
-  --afw-accent: #ff943d;
+/* The org footer shared with the ES-Runtime site: the afw-docs theme supplies the
+ * `.afwd-footer` shell and inner row (dark in both themes); these are the org pieces
+ * on top of it. The centered policy link is positioned independently of the contents. */
+.afwd-footer {
+  background-color: #09090b;
+  border-top: 1px solid #27272a;
+  color: #a1a1aa;
 }
-
-/* The shell and inner row come from the docs theme; these are the org pieces tsr and the
- * other OTF sites carry. */
-.otfw-footer-org {
+.site-footer-org {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
 }
-
-.otfw-footer-org-link {
+.site-footer-inner {
+  position: relative;
+}
+.site-footer-org-link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--afw-text);
+  color: #e4e4e7;
   text-decoration: none;
   transition: color 0.2s ease;
 }
-
-.otfw-footer-org-link:hover {
-  color: var(--afw-accent);
+.site-footer-org-link:hover {
+  color: #f4f4f5;
 }
-
-.otfw-footer-org-logo {
+.site-footer-org-link:focus-visible {
+  outline: 2px solid var(--afw-accent);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+.site-footer-org-logo {
   display: block;
-  flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
-}
-
-.otfw-footer-license {
-  color: var(--afw-text-muted);
-}
-
-/* The badge keeps its brand colours in both themes; it is a mark, not furniture. */
-.otfw-footer-badge {
-  display: inline-flex;
   flex-shrink: 0;
+}
+.site-footer-license {
+  color: #a1a1aa;
+}
+.site-footer-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+}
+.site-footer-policy-link {
+  color: #d4d4d8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+.site-footer-policy-link:hover {
+  color: #ffffff;
+}
+.site-footer-policy-link:focus-visible {
+  outline: 2px solid var(--afw-accent);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+.site-footer-bottomline {
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  padding: 0 1rem 0.75rem;
+  text-align: right;
+}
+/* Footer "Built with AFW" badge (right side). */
+.site-footer-badge {
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  flex-shrink: 0;
   padding: 0.45rem 0.95rem 0.45rem 0.55rem;
-  border: 1px solid var(--afw-border);
+  border: 1px solid #e4e4e7;
   border-radius: 9999px;
   background: #ffffff;
   text-decoration: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
-
-.otfw-footer-badge:hover {
-  border-color: var(--afw-accent);
+.site-footer-badge:hover {
+  border-color: #d4d4d8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
 }
-
-.otfw-footer-badge-mark {
+.site-footer-badge:focus-visible {
+  outline: 2px solid var(--afw-accent);
+  outline-offset: 3px;
+}
+.site-footer-badge-mark {
   display: block;
   flex-shrink: 0;
 }
-
-.otfw-footer-badge-copy {
+.site-footer-badge-copy {
   display: flex;
   flex-direction: column;
   gap: 0.05rem;
   line-height: 1.1;
 }
-
-.otfw-footer-badge-muted {
-  color: #52525b;
+.site-footer-badge-muted {
   font-size: 0.5625rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: #52525b;
 }
-
-.otfw-footer-badge-brand {
-  color: #000000;
+.site-footer-badge-brand {
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: #000000;
+}
+.site-footer-badge-accent {
+  color: var(--afw-accent, #ff7a00);
 }
 
 /* Placeholder routes ----------------------------------------------------- */
