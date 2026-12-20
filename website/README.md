@@ -35,10 +35,11 @@ pnpm run build    # static site into dist/ (esdev build, prerendered)
 
 ## Still to do
 
-- **Syntax highlighting in docs fences.** The theme highlights fenced Markdown at build time
-  with the syntax highlighter, which has no STF grammar, so ```` ```stf ```` blocks render
-  unhighlighted. The landing page's panels use the tokenizer in `lib/highlight.ts` instead;
-  wiring that into MDX fences, or contributing an STF grammar upstream, is open.
+- **Syntax highlighting detail.** Docs fences, the landing panels, and the playground's STF
+  output all highlight through `@opentf/syntax-highlighter`'s built-in `stf` language. Its
+  generic definition tokenizes keys as `variable` and does not scope constructor payloads, so
+  panels colour by semantic type (`--sh-*`) rather than STF-specific token kinds; enriching
+  the upstream definition is open.
 - **Docs are written from `doc/*.md`, not generated from them.** The normative documents remain
   the source of truth, so a change to the specification needs a matching edit here. Whether to
   generate instead is still open. (`app/spec/` *is* generated — run `tsr spec` after editing

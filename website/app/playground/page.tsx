@@ -29,21 +29,8 @@ import { FORMATS, type FormatId, type Policy } from "../../lib/formats.ts";
 import { formatBytes, formatDelta, measure, type Measurement } from "../../lib/size.ts";
 import { kindCensus, summarize, type Report } from "../../lib/lossiness.ts";
 import { readRecords, STREAM_SAMPLE, toNDJSON } from "../../lib/streams.ts";
-import { highlightToHtml, type TokenKind } from "../../lib/highlight.ts";
+import { highlightToHtml } from "../../lib/highlight.ts";
 import { stfBase, stfLinter, stfStreamLinter } from "../../lib/codemirror-stf.ts";
-
-const TOKEN_CLASS: Record<TokenKind, string> = {
-  comment: "cm",
-  directive: "dir",
-  key: "k",
-  string: "s",
-  constructor: "ctor",
-  payload: "pl",
-  number: "n",
-  literal: "t",
-  punct: "pn",
-  plain: "",
-};
 
 type Mode = "document" | "stream";
 type Tab = "convert" | "lossiness" | "size" | "import";
@@ -691,7 +678,7 @@ function ConvertTab(props: any) {
   const refusedTitle = $derived(`Not representable in ${props.targetLabel}`);
   const errorText = $derived(props.outcome.convertError ?? "");
   const output = $derived(props.outcome.output ?? "");
-  const highlighted = $derived(props.outputIsStf ? highlightToHtml(output, TOKEN_CLASS) : "");
+  const highlighted = $derived(props.outputIsStf ? highlightToHtml(output) : "");
 
   const policyGroupLabel = $derived(
     `What to do with values ${props.targetLabel} cannot hold`,

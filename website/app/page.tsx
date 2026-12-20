@@ -6,7 +6,7 @@
 
 import { RawHtml } from "@opentf/afw";
 
-import { highlightToHtml, type TokenKind } from "../lib/highlight.ts";
+import { highlightToHtml } from "../lib/highlight.ts";
 
 export default function Home() {
   return (
@@ -162,22 +162,9 @@ export default function Home() {
   );
 }
 
-// The docs theme highlights fenced Markdown at build time with syntect, which never sees a
-// runtime string and does not know STF — so, as tsr does for its tasks.toml, the panel emits
-// its own token spans.
-const TOKEN_CLASS: Record<TokenKind, string> = {
-  comment: "cm",
-  directive: "dir",
-  key: "k",
-  string: "s",
-  constructor: "ctor",
-  payload: "pl",
-  number: "n",
-  literal: "t",
-  punct: "pn",
-  plain: "",
-};
-
+// The panels highlight runtime strings with @opentf/syntax-highlighter's semantic
+// spans (`sh-*`, via lib/highlight.ts) — the framework's CodeBlock only highlights
+// fenced Markdown at build time, and these panels render strings the page composes.
 function StfCode(props: { name: string; source: string }) {
   return (
     <div class="codeblock">
@@ -185,7 +172,7 @@ function StfCode(props: { name: string; source: string }) {
         <span class="codeblock-name">{props.name}</span>
       </div>
       <pre>
-        <RawHtml html={highlightToHtml(props.source, TOKEN_CLASS)} />
+        <RawHtml html={highlightToHtml(props.source)} />
       </pre>
     </div>
   );
@@ -219,8 +206,8 @@ function HeroPanel() {
   // have deleted the stream example from the static page — off the site without JavaScript, out of
   // the search index, and out of /llms-full.txt. Tabs are a way to spend less of the reader's
   // attention, not less of the document.
-  const documentHtml = highlightToHtml(SAMPLE, TOKEN_CLASS);
-  const streamHtml = highlightToHtml(STREAM, TOKEN_CLASS);
+  const documentHtml = highlightToHtml(SAMPLE);
+  const streamHtml = highlightToHtml(STREAM);
 
   // A class rather than the `hidden` attribute, because `hidden` means `display: none` and the two
   // panes have to keep occupying the same grid cell for the panel to hold one height across a

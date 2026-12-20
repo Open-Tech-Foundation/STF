@@ -322,39 +322,31 @@ body {
   scrollbar-color: #334155 transparent;
 }
 
-.codeblock .cm {
-  color: #5b6478;
+/* Semantic token colours from @opentf/syntax-highlighter (the `.sh-*` selectors come
+ * from the afw-docs theme; these unlayered variables override its GitHub defaults for
+ * this fixed-dark panel). Same palette the old hand-written tokenizer used, mapped by
+ * meaning: constructors are `keyword`, `@directives` are `decorator`, keys tokenize
+ * as `variable`, and the fragments of a timestamp payload stay number-coloured. */
+.codeblock {
+  --sh-comment: #5b6478;
+  --sh-string: #7dd3fc;
+  --sh-number: #fbbf24;
+  --sh-constant: #fbbf24;
+  --sh-keyword: #a5b4fc;
+  --sh-decorator: #c084fc;
+  --sh-boolean: #f472b6;
+  --sh-null: #f472b6;
+  --sh-variable: #e2e8f0;
+  --sh-punctuation: #64748b;
+  --sh-operator: #64748b;
+}
+
+.codeblock .sh-comment {
   font-style: italic;
 }
 
-.codeblock .dir {
-  color: #c084fc;
-}
-
-.codeblock .k {
-  color: #e2e8f0;
-}
-
-.codeblock .s {
-  color: #7dd3fc;
-}
-
-.codeblock .ctor {
-  color: #a5b4fc;
+.codeblock .sh-keyword {
   font-weight: 600;
-}
-
-.codeblock .pl,
-.codeblock .n {
-  color: #fbbf24;
-}
-
-.codeblock .t {
-  color: #f472b6;
-}
-
-.codeblock .pn {
-  color: #64748b;
 }
 
 /* Card grid -------------------------------------------------------------- */
@@ -1117,16 +1109,24 @@ body {
   outline-offset: -2px;
 }
 
-/* Syntax colours, always on the dark code surface. */
-.playground .pg-output .cm { color: #5b6478; font-style: italic; }
-.playground .pg-output .dir { color: #c084fc; }
-.playground .pg-output .k { color: #e2e8f0; }
-.playground .pg-output .s { color: #7dd3fc; }
-.playground .pg-output .ctor { color: #a5b4fc; font-weight: 600; }
-.playground .pg-output .pl,
-.playground .pg-output .n { color: #fbbf24; }
-.playground .pg-output .t { color: #f472b6; }
-.playground .pg-output .pn { color: #64748b; }
+/* Syntax colours, always on the dark code surface. Same `--sh-*` palette as the
+ * landing code panels (see .codeblock above). */
+.playground .pg-output {
+  --sh-comment: #5b6478;
+  --sh-string: #7dd3fc;
+  --sh-number: #fbbf24;
+  --sh-constant: #fbbf24;
+  --sh-keyword: #a5b4fc;
+  --sh-decorator: #c084fc;
+  --sh-boolean: #f472b6;
+  --sh-null: #f472b6;
+  --sh-variable: #e2e8f0;
+  --sh-punctuation: #64748b;
+  --sh-operator: #64748b;
+}
+
+.playground .pg-output .sh-comment { font-style: italic; }
+.playground .pg-output .sh-keyword { font-weight: 600; }
 
 /* --- status line ------------------------------------------------------------------------------ */
 
