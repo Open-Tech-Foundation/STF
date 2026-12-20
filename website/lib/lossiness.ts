@@ -222,6 +222,27 @@ function verdict(format: FormatId, kind: STFKind, value: STFValue): Omit<Finding
         "unrepresentable",
         "JSON has no byte string. The octets can travel as base64, but they read back as a String with nothing marking them as bytes.",
       );
+
+    case "Geometry":
+      // GeoJSON is the interoperable form — the JSON family emits it directly and the
+      // projection above emits the same object for YAML/TOML — so the data survives as
+      // an Object, but nothing reads it back as a Geometry kind.
+      return finding(
+        "degraded",
+        `${LABEL[format]} has no geometry kind. The value travels as a GeoJSON object and reads back as an Object, not a Geometry.`,
+      );
+
+    case "Time":
+      return finding(
+        "unrepresentable",
+        `${LABEL[format]} has no time-of-day kind. It travels as its payload string and reads back as a String.`,
+      );
+
+    case "Duration":
+      return finding(
+        "unrepresentable",
+        `${LABEL[format]} has no duration kind. It travels as its payload string and reads back as a String.`,
+      );
   }
 }
 

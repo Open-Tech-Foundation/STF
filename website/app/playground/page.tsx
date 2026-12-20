@@ -350,7 +350,7 @@ export default function Playground() {
                 ? lostKinds.length === 0
                   ? `${targetLabel} has a home for every kind here`
                   : lostKinds.join(", ")
-                : "of the eleven STF defines",
+                : "of the fourteen STF defines",
               tone: activeReport ? (lostKinds.length === 0 ? "good" : "warn") : "neutral",
               segments: null,
               rows: null,

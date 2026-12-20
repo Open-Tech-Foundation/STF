@@ -27,6 +27,12 @@ the reference implementations may change incompatibly at any time.
   its built-in `stf` language instead of the hand-written tokenizer formerly in
   `website/lib/highlight.ts` (now a thin wrapper). The previous panel palette is preserved
   through `--sh-*` variables scoped to `.codeblock`/`.pg-output` in `website/app/global.css`.
+- **Playground lossiness/conversion now handles Geometry, Time, and Duration** — the three
+  kinds added after the original eleven had no case in `website/lib/lossiness.ts` or
+  `website/lib/formats.ts`, so they were reported as surviving every format while YAML/TOML
+  conversion dropped or mangled them (and strict mode did not refuse). Geometry degrades to
+  its GeoJSON object; Time/Duration travel as payload strings and are unrepresentable. The
+  playground card note now reads “of the fourteen STF defines”.
 - **Site footer replaced with the shared ES-Runtime footer** — the AFW migration left the
   footer on the pre-AFW `otfw-footer` classes, so it lost the theme's dark shell and inner-row
   layout. It is now the same component as the ES-Runtime site (`afwd-footer` shell, org logo

@@ -23,7 +23,10 @@ import {
   serialize,
   type STFDate,
   type STFDecimal,
+  type STFDuration,
+  type STFGeometry,
   type STFObject,
+  type STFTime,
   type STFTimestamp,
   type STFValue,
   toJSON,
@@ -167,6 +170,18 @@ function project(value: STFValue, format: FormatId): unknown {
       if (format === "yaml") return bytes; // js-yaml writes `!!binary`.
       return binaryToBase64(bytes);
     }
+    case "Geometry": {
+      // The GeoJSON object, as the JSON family emits via the reference implementation.
+      // It reads back as an Object, not a Geometry — lossiness.ts says so.
+      const g = value as STFGeometry;
+      return { type: g.type, coordinates: g.coordinates };
+    }
+    case "Time":
+      // No target has a time-of-day kind (TOML's dates carry a full date), so the
+      // payload travels as a string and reads back as a String.
+      return (value as STFTime).payload;
+    case "Duration":
+      return (value as STFDuration).payload;
   }
 }
 

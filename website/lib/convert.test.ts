@@ -21,7 +21,7 @@ import { analyze } from "./lossiness.ts";
 import { measure } from "./size.ts";
 import { readRecords, STREAM_SAMPLE, toNDJSON } from "./streams.ts";
 
-/** One document carrying all eleven kinds, so every profile is exercised by the same input. */
+/** One document carrying eleven of the fourteen kinds (the original eleven), exercised by every profile below. */
 const EVERY_KIND = `{
   nothing: N,
   yes: T,
@@ -98,6 +98,20 @@ describe("lossiness", () => {
     expect(small.note).not.toBe(large.note);
   });
 
+  test("Geometry, Time, and Duration are scored like the other typed kinds", () => {
+    // Regression: these three kinds had no verdict case and no projection, so they were
+    // counted as surviving every format while YAML/TOML conversion dropped or mangled them.
+    const extended = parse(
+      `{where: Geometry("Point", [80.27, 13.08]), opens: Time("09:30"), ttl: Duration("PT45M")}`,
+    );
+    for (const format of ["json", "json5", "jsonc", "yaml", "toml", "ndjson"] as FormatId[]) {
+      const report = analyze(extended, format);
+      const byKind = Object.fromEntries(report.findings.map((f) => [f.kind, f.verdict]));
+      expect(byKind).toEqual({ Geometry: "degraded", Time: "unrepresentable", Duration: "unrepresentable" });
+      expect(report.clean).toBe(false);
+    }
+  });
+
   test("a document of JSON-native kinds is clean everywhere except TOML's null", () => {
     const plain = parse("{a: 1, b: `two`, c: T, d: [1, 2], e: {f: 3}}");
     for (const format of ["json", "json5", "jsonc", "yaml", "toml", "ndjson"] as FormatId[]) {
@@ -117,6 +131,21 @@ describe("strict and lossy policies", () => {
       expect(refusal.findings).toHaveLength(3);
       expect(refusal.findings.join(" ")).toContain("nothing");
     }
+  });
+
+  test("lossy YAML/TOML keep Geometry, Time, and Duration values instead of dropping them", () => {
+    const extended = parse(
+      `{where: Geometry("Point", [80.27, 13.08]), opens: Time("09:30"), ttl: Duration("PT45M")}`,
+    );
+    for (const format of ["yaml", "toml"] as FormatId[]) {
+      const out = write(extended, format, "lossy");
+      expect(out).toContain("Point");
+      expect(out).toContain("80.27");
+      expect(out).toContain("09:30");
+      expect(out).toContain("PT45M");
+    }
+    // Strict refuses on the two unrepresentable kinds (Geometry degrades, so it alone would not block).
+    expect(() => write(extended, "yaml", "strict")).toThrow(ConversionRefused);
   });
 
   test("lossy writes every format without throwing", () => {
