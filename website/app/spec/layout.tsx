@@ -11,7 +11,7 @@
 // by, and what `/llms-full.txt` carries. Scroll-spy is layered on top and is the only part that
 // needs the client.
 
-import { onMount } from "@opentf/web";
+import { onMount } from "@opentf/afw";
 
 import { CONTENTS } from "./contents.ts";
 
@@ -108,7 +108,7 @@ export default function SpecLayout(props: { children: unknown }) {
       ))}
     </nav>
 
-    <main id="spec-content" class="spec-body otfw-prose" data-pagefind-body>
+    <main id="spec-content" class="spec-body afwd-prose">
       <header class="spec-head">
         <p class="spec-status">
           <span class="spec-badge">Draft</span>

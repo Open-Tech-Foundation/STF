@@ -69,17 +69,21 @@ const SOURCES: Source[] = [
 /**
  * The MDX pipeline's own heading slug, reproduced so the contents rail and the headings agree.
  *
- * Verified against the compiler rather than assumed: `14. Canonical Form` becomes
- * `14-canonical-form` and `3.1 Type Distinctness (Critical)` becomes
- * `3-1-type-distinctness-critical` — note that the dot inside `3.1` becomes a separator here,
- * where GitHub would drop it. A rail built on a guess would have produced links that resolve to
- * nothing on exactly the subsections a reader is most likely to cite.
+ * This is the AFW compiler's `slugify` (crates/afw_compiler/src/mdx.rs, github-slugger):
+ * lowercase, each space becomes `-`, and punctuation is dropped rather than separated — so
+ * `3.1 Type Distinctness (Critical)` becomes `31-type-distinctness-critical` and
+ * `10.2 DECIMAL — Exact` becomes `102-decimal--exact` (the em dash drops, leaving both spaces
+ * as hyphens). A rail built on a guess would have produced links that resolve to nothing on
+ * exactly the subsections a reader is most likely to cite.
  */
 function slug(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  let out = "";
+  for (const ch of text.toLowerCase()) {
+    if (ch === " ") out += "-";
+    else if (ch === "-" || ch === "_") out += ch;
+    else if (/[\p{L}\p{N}\p{M}]/u.test(ch)) out += ch;
+  }
+  return out;
 }
 
 /** Splits a document into fenced code blocks and everything else, so rewrites skip the code. */
@@ -200,7 +204,10 @@ function transform(source: Source, markdown: string): { body: string; group: Gro
         const id = source.prefix ? `${source.prefix}-${base}` : base;
         entries.push({ id, text, sub: level === 3 });
         if (!source.prefix) return `${hashes} ${text}`;
-        return `<h${level} id="${id}">${text}</h${level}>`;
+        // Blank lines around the raw heading: flush against the following text, the MDX parser
+        // reads the raw HTML as paragraph flow and the built page carries an <h3> inside a <p>,
+        // which the browser then rebuilds differently from the server markup.
+        return `\n<h${level} id="${id}">${text}</h${level}>\n`;
       },
     ),
   );

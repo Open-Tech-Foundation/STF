@@ -11,7 +11,7 @@
 // read inline. A text binding inside a ternary is still evaluated by its effect even when its
 // branch is not shown, so `report.findings[0].path` in an unshown branch would still throw.
 
-import { onMount, RawHtml } from "@opentf/web";
+import { onMount, RawHtml } from "@opentf/afw";
 import { Compartment } from "@codemirror/state";
 import { EditorView, basicSetup } from "codemirror";
 

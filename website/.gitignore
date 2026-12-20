@@ -6,10 +6,7 @@ dist
 
 # toolchain working dirs (dev server + temp build dirs)
 .dev
-.otfw
-.otfw-ssg
-.otfw-api
-.otfw-api-build
+.esdev-build-*
 
 # environment files
 .env

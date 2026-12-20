@@ -125,7 +125,7 @@ has no built-in client for a new language, so it uses the extension in
 ## Website
 
 The marketing site, documentation, and playground live in [`website/`](website/), built with
-[OTF Web](https://github.com/Open-Tech-Foundation/Web-App-Framework). `bun install && bun run dev`.
+[AFW](https://afw.opentechf.org). `pnpm install && pnpm run dev` inside `website/`.
 
 ## Reference Implementations
 

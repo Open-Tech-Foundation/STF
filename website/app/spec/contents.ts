@@ -19,22 +19,22 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "1-1-conformance-language",
+        "id": "11-conformance-language",
         "text": "1.1 Conformance Language",
         "sub": true
       },
       {
-        "id": "1-2-media-type-and-file-extension",
+        "id": "12-media-type-and-file-extension",
         "text": "1.2 Media Type and File Extension",
         "sub": true
       },
       {
-        "id": "1-3-non-goals",
+        "id": "13-non-goals",
         "text": "1.3 Non-Goals",
         "sub": true
       },
       {
-        "id": "1-4-supplementary-documentation",
+        "id": "14-supplementary-documentation",
         "text": "1.4 Supplementary Documentation",
         "sub": true
       },
@@ -49,12 +49,12 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "3-1-type-distinctness-critical",
+        "id": "31-type-distinctness-critical",
         "text": "3.1 Type Distinctness (Critical)",
         "sub": true
       },
       {
-        "id": "3-2-equality",
+        "id": "32-equality",
         "text": "3.2 Equality",
         "sub": true
       },
@@ -64,12 +64,12 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "4-1-whitespace",
+        "id": "41-whitespace",
         "text": "4.1 Whitespace",
         "sub": true
       },
       {
-        "id": "4-2-comments",
+        "id": "42-comments",
         "text": "4.2 Comments",
         "sub": true
       },
@@ -79,7 +79,7 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "5-1-directives",
+        "id": "51-directives",
         "text": "5.1 Directives",
         "sub": true
       },
@@ -89,17 +89,17 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "6-1-key-syntax",
+        "id": "61-key-syntax",
         "text": "6.1 Key Syntax",
         "sub": true
       },
       {
-        "id": "6-2-disallowed-in-keys",
+        "id": "62-disallowed-in-keys",
         "text": "6.2 Disallowed in Keys",
         "sub": true
       },
       {
-        "id": "6-3-key-disambiguation-vs-constructors",
+        "id": "63-key-disambiguation-vs-constructors",
         "text": "6.3 Key Disambiguation vs Constructors",
         "sub": true
       },
@@ -109,22 +109,22 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "7-1-grammar",
+        "id": "71-grammar",
         "text": "7.1 Grammar",
         "sub": true
       },
       {
-        "id": "7-2-value-domain-and-precision",
+        "id": "72-value-domain-and-precision",
         "text": "7.2 Value Domain and Precision",
         "sub": true
       },
       {
-        "id": "7-3-overflow-and-non-finite-values",
+        "id": "73-overflow-and-non-finite-values",
         "text": "7.3 Overflow and Non-Finite Values",
         "sub": true
       },
       {
-        "id": "7-4-token-boundaries",
+        "id": "74-token-boundaries",
         "text": "7.4 Token Boundaries",
         "sub": true
       },
@@ -134,22 +134,22 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "8-1-raw-strings-backticks",
+        "id": "81-raw-strings-backticks",
         "text": "8.1 Raw Strings (Backticks)",
         "sub": true
       },
       {
-        "id": "8-2-interpreted-strings-double-quotes",
+        "id": "82-interpreted-strings-double-quotes",
         "text": "8.2 Interpreted Strings (Double Quotes)",
         "sub": true
       },
       {
-        "id": "8-3-surrogates",
+        "id": "83-surrogates",
         "text": "8.3 Surrogates",
         "sub": true
       },
       {
-        "id": "8-4-control-characters",
+        "id": "84-control-characters",
         "text": "8.4 Control Characters",
         "sub": true
       },
@@ -164,42 +164,42 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "10-1-general-syntax",
+        "id": "101-general-syntax",
         "text": "10.1 General Syntax",
         "sub": true
       },
       {
-        "id": "10-2-decimal-exact-decimal",
+        "id": "102-decimal--exact-decimal",
         "text": "10.2 `DECIMAL(...)` — Exact Decimal",
         "sub": true
       },
       {
-        "id": "10-3-bigint-arbitrary-precision-integer",
+        "id": "103-bigint--arbitrary-precision-integer",
         "text": "10.3 `BIGINT(...)` — Arbitrary-Precision Integer",
         "sub": true
       },
       {
-        "id": "10-4-temporal-constructors",
+        "id": "104-temporal-constructors",
         "text": "10.4 Temporal Constructors",
         "sub": true
       },
       {
-        "id": "10-5-binary-octet-sequence",
+        "id": "105-binary--octet-sequence",
         "text": "10.5 `BINARY(...)` — Octet Sequence",
         "sub": true
       },
       {
-        "id": "10-6-geometry-generic-coordinate-geometry",
+        "id": "106-geometry--generic-coordinate-geometry",
         "text": "10.6 `Geometry(...)` — Generic Coordinate Geometry",
         "sub": true
       },
       {
-        "id": "10-7-time-time-of-day",
+        "id": "107-time--time-of-day",
         "text": "10.7 `Time(...)` — Time of Day",
         "sub": true
       },
       {
-        "id": "10-8-duration-elapsed-time",
+        "id": "108-duration--elapsed-time",
         "text": "10.8 `Duration(...)` — Elapsed Time",
         "sub": true
       },
@@ -209,17 +209,17 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "11-1-arrays",
+        "id": "111-arrays",
         "text": "11.1 Arrays",
         "sub": true
       },
       {
-        "id": "11-2-objects",
+        "id": "112-objects",
         "text": "11.2 Objects",
         "sub": true
       },
       {
-        "id": "11-3-nesting-depth",
+        "id": "113-nesting-depth",
         "text": "11.3 Nesting Depth",
         "sub": true
       },
@@ -234,37 +234,37 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "13-1-round-trip-critical",
+        "id": "131-round-trip-critical",
         "text": "13.1 Round-Trip (Critical)",
         "sub": true
       },
       {
-        "id": "13-2-strings-are-never-constructors",
+        "id": "132-strings-are-never-constructors",
         "text": "13.2 Strings Are Never Constructors",
         "sub": true
       },
       {
-        "id": "13-3-choice-of-string-form",
+        "id": "133-choice-of-string-form",
         "text": "13.3 Choice of String Form",
         "sub": true
       },
       {
-        "id": "13-4-numbers",
+        "id": "134-numbers",
         "text": "13.4 Numbers",
         "sub": true
       },
       {
-        "id": "13-5-escaping",
+        "id": "135-escaping",
         "text": "13.5 Escaping",
         "sub": true
       },
       {
-        "id": "13-6-keys",
+        "id": "136-keys",
         "text": "13.6 Keys",
         "sub": true
       },
       {
-        "id": "13-7-typed-values",
+        "id": "137-typed-values",
         "text": "13.7 Typed Values",
         "sub": true
       },
@@ -301,17 +301,17 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "stream-1-1-design-properties",
+        "id": "stream-11-design-properties",
         "text": "1.1 Design Properties",
         "sub": true
       },
       {
-        "id": "stream-1-2-media-type-and-file-extension",
+        "id": "stream-12-media-type-and-file-extension",
         "text": "1.2 Media Type and File Extension",
         "sub": true
       },
       {
-        "id": "stream-1-3-conformance-language",
+        "id": "stream-13-conformance-language",
         "text": "1.3 Conformance Language",
         "sub": true
       },
@@ -321,7 +321,7 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "stream-2-1-line-numbering",
+        "id": "stream-21-line-numbering",
         "text": "2.1 Line Numbering",
         "sub": true
       },
@@ -331,12 +331,12 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "stream-3-1-records-are-not-homogeneous",
+        "id": "stream-31-records-are-not-homogeneous",
         "text": "3.1 Records Are Not Homogeneous",
         "sub": true
       },
       {
-        "id": "stream-3-2-line-terminators-inside-records-critical",
+        "id": "stream-32-line-terminators-inside-records-critical",
         "text": "3.2 Line Terminators Inside Records (Critical)",
         "sub": true
       },
@@ -356,7 +356,7 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "stream-6-1-condition-code",
+        "id": "stream-61-condition--code",
         "text": "6.1 Condition → Code",
         "sub": true
       },
@@ -388,12 +388,12 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "schema-1-1-conformance-language",
+        "id": "schema-11-conformance-language",
         "text": "1.1 Conformance Language",
         "sub": true
       },
       {
-        "id": "schema-1-2-file-extension-and-association",
+        "id": "schema-12-file-extension-and-association",
         "text": "1.2 File Extension and Association",
         "sub": true
       },
@@ -418,32 +418,32 @@ export const CONTENTS: SpecGroup[] = [
         "sub": false
       },
       {
-        "id": "schema-5-1-optional-and-nullable",
+        "id": "schema-51-optional-and-nullable",
         "text": "5.1 `optional` and `nullable`",
         "sub": true
       },
       {
-        "id": "schema-5-2-min-and-max",
+        "id": "schema-52-min-and-max",
         "text": "5.2 `min` and `max`",
         "sub": true
       },
       {
-        "id": "schema-5-3-scale",
+        "id": "schema-53-scale",
         "text": "5.3 `scale`",
         "sub": true
       },
       {
-        "id": "schema-5-4-integer",
+        "id": "schema-54-integer",
         "text": "5.4 `integer`",
         "sub": true
       },
       {
-        "id": "schema-5-5-items-fields-and-additional",
+        "id": "schema-55-items-fields-and-additional",
         "text": "5.5 `items`, `fields`, and `additional`",
         "sub": true
       },
       {
-        "id": "schema-5-6-const-and-enum",
+        "id": "schema-56-const-and-enum",
         "text": "5.6 `const` and `enum`",
         "sub": true
       },
@@ -535,62 +535,62 @@ export const CONTENTS: SpecGroup[] = [
         "sub": true
       },
       {
-        "id": "errors-2-condition-code-normative",
+        "id": "errors-2-condition--code-normative",
         "text": "2. Condition → Code (Normative)",
         "sub": false
       },
       {
-        "id": "errors-2-1-encoding-and-document-framing",
+        "id": "errors-21-encoding-and-document-framing",
         "text": "2.1 Encoding and document framing",
         "sub": true
       },
       {
-        "id": "errors-2-2-objects-arrays-keys",
+        "id": "errors-22-objects-arrays-keys",
         "text": "2.2 Objects, arrays, keys",
         "sub": true
       },
       {
-        "id": "errors-2-3-numbers",
+        "id": "errors-23-numbers",
         "text": "2.3 Numbers",
         "sub": true
       },
       {
-        "id": "errors-2-4-literals",
+        "id": "errors-24-literals",
         "text": "2.4 Literals",
         "sub": true
       },
       {
-        "id": "errors-2-5-strings",
+        "id": "errors-25-strings",
         "text": "2.5 Strings",
         "sub": true
       },
       {
-        "id": "errors-2-6-constructors-general",
+        "id": "errors-26-constructors--general",
         "text": "2.6 Constructors — general",
         "sub": true
       },
       {
-        "id": "errors-2-7-decimal",
+        "id": "errors-27-decimal",
         "text": "2.7 `DECIMAL`",
         "sub": true
       },
       {
-        "id": "errors-2-8-bigint",
+        "id": "errors-28-bigint",
         "text": "2.8 `BIGINT`",
         "sub": true
       },
       {
-        "id": "errors-2-9-date-and-timestamp",
+        "id": "errors-29-date-and-timestamp",
         "text": "2.9 `DATE` and `TIMESTAMP`",
         "sub": true
       },
       {
-        "id": "errors-2-10-binary",
+        "id": "errors-210-binary",
         "text": "2.10 `BINARY`",
         "sub": true
       },
       {
-        "id": "errors-2-11-serialization",
+        "id": "errors-211-serialization",
         "text": "2.11 Serialization",
         "sub": true
       },

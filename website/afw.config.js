@@ -1,8 +1,8 @@
-import { defineDocsConfig } from "@opentf/web-docs/config";
+import { defineDocsConfig } from "@opentf/afw-docs/config";
 
 export default defineDocsConfig({
   // Canonical site origin, required by production builds. Provisional: this follows the
-  // org's existing pattern (the framework's docs are at web.opentechf.org). Change it here
+  // org's existing pattern (the framework's docs are at afw.opentechf.org). Change it here
   // if STF is deployed elsewhere — nothing else refers to the origin.
   site: { url: "https://stf.opentechf.org" },
 
@@ -15,7 +15,7 @@ export default defineDocsConfig({
     dir: "docs",
     // The navbar renders the centre search only when a provider is configured, and the
     // GitHub icon only when `github` is set — which is why neither appeared before.
-    search: { provider: "pagefind" },
+    search: { provider: "afw" },
     github: "https://github.com/Open-Tech-Foundation/STF",
     nav: [
       { label: "Home", href: "/" },

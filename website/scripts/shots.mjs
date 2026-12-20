@@ -1,6 +1,6 @@
 // Screenshots every route, light and dark, against a running dev server.
 //
-// `tsr shots` from the repository root — start `bun run dev` in website/ first, or pass a base URL
+// `tsr shots` from the repository root — start `pnpm run dev` in website/ first, or pass a base URL
 // as the first argument. Playwright is a devDependency of the workspace root, not of website/: the
 // Cloudflare deploy installs only website/, and a browser automation library has no business on a
 // build host that will never open a browser.

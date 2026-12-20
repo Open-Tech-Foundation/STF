@@ -966,7 +966,9 @@ message text is not normative.
 
 ---
 
+
 <h2 id="stream-1-overview">1. Overview</h2>
+
 
 **STF Stream** is an OPTIONAL profile of [STF 1.0](#stf-1-0) for **append-only record streams**:
 event logs, audit trails, telemetry, change feeds, and batch export.
@@ -986,7 +988,9 @@ is `ERR_TRAILING_CONTENT`. Rather than relax that rule — which would cost the 
 fast path and make error recovery ambiguous — streams are a separate, explicitly-selected
 profile.
 
-<h3 id="stream-1-1-design-properties">1.1 Design Properties</h3>
+
+<h3 id="stream-11-design-properties">1.1 Design Properties</h3>
+
 
 * **Appendable.** A writer appends a line and flushes. No trailing delimiter to rewrite, no
   enclosing bracket to close, so a stream is valid at every instant, including mid-write.
@@ -998,13 +1002,17 @@ profile.
 * **Core-compatible.** Every record is a valid STF 1.0 document. No new value kinds, no
   changes to the data model, and `.stf` files are entirely unaffected.
 
-<h3 id="stream-1-2-media-type-and-file-extension">1.2 Media Type and File Extension</h3>
+
+<h3 id="stream-12-media-type-and-file-extension">1.2 Media Type and File Extension</h3>
+
 
 * **Media type (interim)**: `application/vnd.stf-stream`
 * **Media type (post-registration)**: `application/stf-stream`
 * **File extension**: `.stfs`
 
-<h3 id="stream-1-3-conformance-language">1.3 Conformance Language</h3>
+
+<h3 id="stream-13-conformance-language">1.3 Conformance Language</h3>
+
 
 The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY**, and **OPTIONAL**
 are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
@@ -1015,7 +1023,9 @@ Support for this profile is OPTIONAL; an implementation MAY support STF 1.0 with
 
 ---
 
+
 <h2 id="stream-2-stream-structure">2. Stream Structure</h2>
+
 
 ```ebnf
 stream       = { line } ;
@@ -1037,14 +1047,18 @@ A stream is a sequence of **lines**, each terminated by `U+000A` (LF) or by end 
 * The stream **MUST** be encoded in UTF-8, per spec §2. A leading byte order mark **MUST** be
   rejected.
 
-<h3 id="stream-2-1-line-numbering">2.1 Line Numbering</h3>
+
+<h3 id="stream-21-line-numbering">2.1 Line Numbering</h3>
+
 
 Implementations **MUST** report errors with a **1-based line number** counting every line,
 including ignorable ones, so that reported positions match what a text editor shows.
 
 ---
 
+
 <h2 id="stream-3-records">3. Records</h2>
+
 
 A **record** is a complete STF 1.0 document occupying exactly one line.
 
@@ -1056,12 +1070,16 @@ A **record** is a complete STF 1.0 document occupying exactly one line.
 * Leading and trailing horizontal whitespace around a record is permitted and ignored.
 * A trailing comment after a record is permitted: `{a:1} # note`.
 
-<h3 id="stream-3-1-records-are-not-homogeneous">3.1 Records Are Not Homogeneous</h3>
+
+<h3 id="stream-31-records-are-not-homogeneous">3.1 Records Are Not Homogeneous</h3>
+
 
 Records in one stream **need not** share a shape. Heterogeneity is expected in event logs.
 A `@schema` header (§4) constrains records only if the schema itself permits variation.
 
-<h3 id="stream-3-2-line-terminators-inside-records-critical">3.2 Line Terminators Inside Records (Critical)</h3>
+
+<h3 id="stream-32-line-terminators-inside-records-critical">3.2 Line Terminators Inside Records (Critical)</h3>
+
 
 A record **MUST NOT** contain a raw `U+000A` or `U+000D` anywhere — including inside a raw
 backtick string, where STF 1.0 §8.1 would otherwise preserve them.
@@ -1090,7 +1108,9 @@ required by spec §13.5.
 
 ---
 
+
 <h2 id="stream-4-stream-header">4. Stream Header</h2>
+
 
 A stream **MAY** begin with a **header line** carrying one or more directives and no object:
 
@@ -1120,7 +1140,9 @@ keep the streams separate.
 
 ---
 
+
 <h2 id="stream-5-error-handling-and-recovery">5. Error Handling and Recovery</h2>
+
 
 Each record is validated independently, which is the profile's central operational property.
 
@@ -1136,14 +1158,18 @@ Each record is validated independently, which is the profile's central operation
 
 ---
 
+
 <h2 id="stream-6-additional-error-codes">6. Additional Error Codes</h2>
+
 
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_STREAM_RAW_NEWLINE` | A record contains a raw LF or CR (§3.2). |
 | `ERR_STREAM_DIRECTIVE_IN_RECORD` | A directive appears outside the header line (§4). |
 
-<h3 id="stream-6-1-condition-code">6.1 Condition → Code</h3>
+
+<h3 id="stream-61-condition--code">6.1 Condition → Code</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1161,7 +1187,9 @@ Each record is validated independently, which is the profile's central operation
 
 ---
 
+
 <h2 id="stream-7-canonical-form">7. Canonical Form</h2>
+
 
 A stream is in **STF Canonical Stream Form** when every record is in STF Canonical Form
 (spec §14) and:
@@ -1176,7 +1204,9 @@ sorts.
 
 ---
 
+
 <h2 id="stream-8-interoperability-note">8. Interoperability Note</h2>
+
 
 Converting NDJSON or JSONL to STF Stream is a line-by-line application of STF 1.0's conversion
 rules, and is subject to the same constraint: **STF keys are identifiers** (spec §6.1), so a
@@ -1204,7 +1234,9 @@ for the same use case.
 
 ---
 
+
 <h2 id="schema-1-overview">1. Overview</h2>
+
 
 STF Schema describes the structural and type constraints of an [STF 1.0](#stf-1-0) document.
 
@@ -1230,13 +1262,17 @@ document → [STF parser] → data model → [schema validator] → result
 | `stf` | Core parser. Never performs schema validation. |
 | `stf-schema` | Optional validator. Raises only `ERR_SCHEMA_*` codes. |
 
-<h3 id="schema-1-1-conformance-language">1.1 Conformance Language</h3>
+
+<h3 id="schema-11-conformance-language">1.1 Conformance Language</h3>
+
 
 **MUST**, **MUST NOT**, **SHOULD**, **MAY**, and **OPTIONAL** are as described in
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
 [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174).
 
-<h3 id="schema-1-2-file-extension-and-association">1.2 File Extension and Association</h3>
+
+<h3 id="schema-12-file-extension-and-association">1.2 File Extension and Association</h3>
+
 
 Schema files use `.schema.stf`. A data document associates itself with a schema using the
 `@schema` directive (spec §5.1):
@@ -1262,7 +1298,9 @@ version:
 
 ---
 
+
 <h2 id="schema-2-document-shape">2. Document Shape</h2>
+
 
 The **root of a schema document is a field map**: each key names a field of the document being
 validated, and each value is a **schema node** (§3).
@@ -1300,7 +1338,9 @@ purpose. A document field literally named `_` cannot be constrained; rename it.
 
 ---
 
+
 <h2 id="schema-3-schema-nodes">3. Schema Nodes</h2>
+
 
 A schema node is an STF object. Every node MAY carry `type` and the general keywords of §4.
 A node with no `type` accepts any value, equivalent to `type: `Any``.
@@ -1314,7 +1354,9 @@ ignoring it would let a typo disable a constraint.
 
 ---
 
+
 <h2 id="schema-4-types">4. Types</h2>
+
 
 `type` is a **string** naming one of the eleven kinds of the STF data model (spec §3), or `Any`.
 
@@ -1345,7 +1387,9 @@ require an integral value.
 
 ---
 
+
 <h2 id="schema-5-constraint-keywords">5. Constraint Keywords</h2>
+
 
 STF Schema 1.0 defines eleven keywords. The set is intentionally small.
 
@@ -1369,7 +1413,9 @@ STF Schema 1.0 defines eleven keywords. The set is intentionally small.
 > monetary case it was wanted for. `pattern` would pull a regular-expression engine and its
 > dialect differences into a validator whose whole appeal is that it is small.
 
-<h3 id="schema-5-1-optional-and-nullable">5.1 `optional` and `nullable`</h3>
+
+<h3 id="schema-51-optional-and-nullable">5.1 `optional` and `nullable`</h3>
+
 
 These are distinct and orthogonal:
 
@@ -1386,7 +1432,9 @@ These are distinct and orthogonal:
 }
 ```
 
-<h3 id="schema-5-2-min-and-max">5.2 `min` and `max`</h3>
+
+<h3 id="schema-52-min-and-max">5.2 `min` and `max`</h3>
+
 
 Meaning depends on the type:
 
@@ -1406,7 +1454,9 @@ not comparable to the type is `ERR_SCHEMA_INVALID`.
 
 A value outside its bounds is `ERR_SCHEMA_RANGE`.
 
-<h3 id="schema-5-3-scale">5.3 `scale`</h3>
+
+<h3 id="schema-53-scale">5.3 `scale`</h3>
+
 
 `scale` requires an **exact** decimal scale — the digit count after the decimal point.
 
@@ -1424,14 +1474,18 @@ A value outside its bounds is `ERR_SCHEMA_RANGE`.
 A scale mismatch is `ERR_SCHEMA_SCALE_MISMATCH`, and the message **MUST** state expected versus
 actual scale.
 
-<h3 id="schema-5-4-integer">5.4 `integer`</h3>
+
+<h3 id="schema-54-integer">5.4 `integer`</h3>
+
 
 `integer: T` requires a `Number` to have no fractional part. `{a: 3}` and `{a: 3.0}` both pass;
 `{a: 3.5}` is `ERR_SCHEMA_RANGE`.
 
 This does not make the value exact — it is still binary64. Use `BigInt` when exactness matters.
 
-<h3 id="schema-5-5-items-fields-and-additional">5.5 `items`, `fields`, and `additional`</h3>
+
+<h3 id="schema-55-items-fields-and-additional">5.5 `items`, `fields`, and `additional`</h3>
+
 
 ```stf
 @schema-def(1.0)
@@ -1455,7 +1509,9 @@ This does not make the value exact — it is still binary64. Use `BigInt` when e
   default is `T`.
 * An `Object` node without `fields` constrains only the kind.
 
-<h3 id="schema-5-6-const-and-enum">5.6 `const` and `enum`</h3>
+
+<h3 id="schema-56-const-and-enum">5.6 `const` and `enum`</h3>
+
 
 `const` requires an exact value; `enum` requires membership in a list.
 
@@ -1471,7 +1527,9 @@ A failure is `ERR_SCHEMA_ENUM`.
 
 ---
 
+
 <h2 id="schema-6-equality-and-ordering-families">6. Equality and Ordering Families</h2>
+
 
 Two comparison rules apply, and the difference is observable for decimals and timestamps.
 
@@ -1497,7 +1555,9 @@ whereas a bound is about magnitude.
 
 ---
 
+
 <h2 id="schema-7-validation-semantics">7. Validation Semantics</h2>
+
 
 * Validation operates on the **data model** (spec §3), never on document text. Comments,
   whitespace, member order, and the choice of string form are invisible to a validator.
@@ -1513,7 +1573,9 @@ whereas a bound is about magnitude.
 
 ---
 
+
 <h2 id="schema-8-error-codes">8. Error Codes</h2>
+
 
 Defined normatively in [error-codes.md](#errors). Raised only by a validator, never by a
 core parser.
@@ -1530,7 +1592,9 @@ core parser.
 
 ---
 
+
 <h2 id="schema-9-complete-example">9. Complete Example</h2>
+
 
 ```stf
 @schema-def(1.0)
@@ -1604,21 +1668,29 @@ Implementations **SHOULD** also report a byte offset and a human-readable messag
 
 ---
 
+
 <h2 id="errors-1-code-index">1. Code Index</h2>
 
+
+
 <h3 id="errors-encoding">Encoding</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_INVALID_UTF8` | Input is not well-formed UTF-8. |
 
+
 <h3 id="errors-general-syntax">General Syntax</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_SYNTAX` | A token is not valid in this position, and no more specific code applies. |
 | `ERR_UNTERMINATED` | Input ended before a string, object, array, or constructor was closed. |
 | `ERR_TRAILING_CONTENT` | Content follows the root object. |
 
+
 <h3 id="errors-structure">Structure</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_ROOT_NOT_OBJECT` | The document root is not a `{}` object. |
@@ -1626,19 +1698,25 @@ Implementations **SHOULD** also report a byte offset and a human-readable messag
 | `ERR_MISSING_COLON` | Expected `:` after a key. |
 | `ERR_MISSING_COMMA` | Expected `,` between members or elements. |
 
+
 <h3 id="errors-identifiers">Identifiers</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_INVALID_IDENTIFIER` | A key is empty or contains a character outside `[A-Za-z0-9_-]`. |
 
+
 <h3 id="errors-primitive-values">Primitive Values</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_INVALID_NUMBER` | Number literal violates the grammar of spec §7.1. |
 | `ERR_NUMBER_OVERFLOW` | Number literal exceeds finite `binary64` range. |
 | `ERR_INVALID_STRING` | Invalid escape, illegal literal newline, or unpaired surrogate. |
 
+
 <h3 id="errors-constructors">Constructors</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_UNKNOWN_CONSTRUCTOR` | Reserved-namespace name is not an STF 1.0 constructor. |
@@ -1646,19 +1724,25 @@ Implementations **SHOULD** also report a byte offset and a human-readable messag
 | `ERR_NESTED_CONSTRUCTOR` | `(` encountered while scanning a constructor payload. |
 | `ERR_DECIMAL_OVERFLOW` | `DECIMAL` exceeds 34 significant digits or scale 6143. |
 
+
 <h3 id="errors-resource-limits">Resource Limits</h3>
+
 | Code | Meaning | Enforcement |
 | :--- | :--- | :--- |
 | `ERR_NESTING_DEPTH` | Nesting exceeds the maximum depth. | **MUST**, default 64 |
 | `ERR_DOCUMENT_SIZE` | Document exceeds the configured size limit. | MAY, no default |
 | `ERR_PAYLOAD_SIZE` | Constructor payload exceeds the configured size limit. | MAY, no default |
 
+
 <h3 id="errors-serialization">Serialization</h3>
+
 | Code | Meaning |
 | :--- | :--- |
 | `ERR_UNREPRESENTABLE` | A host value has no valid STF representation (spec §13.1). |
 
+
 <h3 id="errors-stream-profile">Stream Profile</h3>
+
 Raised only when reading [STF Stream](#stream) (`.stfs`). Never raised by a core parser.
 
 | Code | Meaning |
@@ -1666,7 +1750,9 @@ Raised only when reading [STF Stream](#stream) (`.stfs`). Never raised by a core
 | `ERR_STREAM_RAW_NEWLINE` | A record contains a raw LF or CR (stream §3.2). |
 | `ERR_STREAM_DIRECTIVE_IN_RECORD` | A directive appears outside the header line (stream §4). |
 
+
 <h3 id="errors-schema-validation">Schema Validation</h3>
+
 Raised by `stf-schema`, never by a core parser. See [schema.md](#schema).
 
 | Code | Meaning |
@@ -1681,12 +1767,16 @@ Raised by `stf-schema`, never by a core parser. See [schema.md](#schema).
 
 ---
 
-<h2 id="errors-2-condition-code-normative">2. Condition → Code (Normative)</h2>
+
+<h2 id="errors-2-condition--code-normative">2. Condition → Code (Normative)</h2>
+
 
 This table is the authority for conformance testing. Where two rows could apply, the
 **earlier** row wins.
 
-<h3 id="errors-2-1-encoding-and-document-framing">2.1 Encoding and document framing</h3>
+
+<h3 id="errors-21-encoding-and-document-framing">2.1 Encoding and document framing</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1705,7 +1795,9 @@ This table is the authority for conformance testing. Where two rows could apply,
 | Same directive name twice | `@schema(a)\n@schema(b)` | `ERR_SYNTAX` |
 | **Unknown directive** | `@nope(1)\n{a:1}` | **not an error** — warn |
 
-<h3 id="errors-2-2-objects-arrays-keys">2.2 Objects, arrays, keys</h3>
+
+<h3 id="errors-22-objects-arrays-keys">2.2 Objects, arrays, keys</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1724,7 +1816,9 @@ This table is the authority for conformance testing. Where two rows could apply,
 | Nesting beyond the limit | 65 nested objects | `ERR_NESTING_DEPTH` |
 | Trailing comma | `{a:1,}`, `[1,]` | **valid** |
 
-<h3 id="errors-2-3-numbers">2.3 Numbers</h3>
+
+<h3 id="errors-23-numbers">2.3 Numbers</h3>
+
 
 A number literal **MUST NOT** be immediately followed by an identifier character
 (`[A-Za-z0-9_-]`) or `.`; see spec §7.4.
@@ -1744,7 +1838,9 @@ A number literal **MUST NOT** be immediately followed by an identifier character
 | Negative zero | `{a: -0}` | **valid**, distinct from `0` |
 | Precision loss past 2^53 | `{a: 9007199254740993}` | **valid**, yields `…992` |
 
-<h3 id="errors-2-4-literals">2.4 Literals</h3>
+
+<h3 id="errors-24-literals">2.4 Literals</h3>
+
 
 A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier character.
 
@@ -1756,7 +1852,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | `NaN` | `{a: NaN}` | `ERR_SYNTAX` |
 | `Infinity` | `{a: Infinity}` | `ERR_SYNTAX` |
 
-<h3 id="errors-2-5-strings">2.5 Strings</h3>
+
+<h3 id="errors-25-strings">2.5 Strings</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1773,7 +1871,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | Literal LF in raw string | an actual newline between the backticks | **valid**, preserved |
 | `\u0000` escape | `{a: "\u0000"}` | **valid**, U+0000 is legal string content |
 
-<h3 id="errors-2-6-constructors-general">2.6 Constructors — general</h3>
+
+<h3 id="errors-26-constructors--general">2.6 Constructors — general</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1786,7 +1886,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | End of input before `)` | `{a: DATE(2026-01-15}` | `ERR_UNTERMINATED` |
 | Uppercase word used as a key | `{ DATE: 1 }` | **valid** — key, not constructor |
 
-<h3 id="errors-2-7-decimal">2.7 `DECIMAL`</h3>
+
+<h3 id="errors-27-decimal">2.7 `DECIMAL`</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1802,7 +1904,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | Leading zeros in the fraction | `DECIMAL(0.0…01)`, 38 fraction digits | **valid**, 1 significant digit |
 | Trailing zeros | `DECIMAL(1.50)` | **valid**, scale 2, ≠ `DECIMAL(1.5)` |
 
-<h3 id="errors-2-8-bigint">2.8 `BIGINT`</h3>
+
+<h3 id="errors-28-bigint">2.8 `BIGINT`</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1814,7 +1918,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | Negative zero | `BIGINT(-0)` | `ERR_INVALID_CONSTRUCTOR_PAYLOAD` |
 | Arbitrarily large magnitude | 100-digit integer | **valid** |
 
-<h3 id="errors-2-9-date-and-timestamp">2.9 `DATE` and `TIMESTAMP`</h3>
+
+<h3 id="errors-29-date-and-timestamp">2.9 `DATE` and `TIMESTAMP`</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1835,7 +1941,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | Negative offset | `TIMESTAMP(2026-01-15T10:30:00-05:00)` | **valid** |
 | Nanosecond precision | `TIMESTAMP(…T10:30:00.123456789+05:30)` | **valid** |
 
-<h3 id="errors-2-10-binary">2.10 `BINARY`</h3>
+
+<h3 id="errors-210-binary">2.10 `BINARY`</h3>
+
 
 | Condition | Example | Code |
 | :--- | :--- | :--- |
@@ -1847,7 +1955,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 | Empty payload | `BINARY()` | **valid**, empty octet sequence |
 | No padding needed | `BINARY(SGVsbG9X)` | **valid** |
 
-<h3 id="errors-2-11-serialization">2.11 Serialization</h3>
+
+<h3 id="errors-211-serialization">2.11 Serialization</h3>
+
 
 | Condition | Code |
 | :--- | :--- |
@@ -1857,7 +1967,9 @@ A `T`, `F`, or `N` literal **MUST NOT** be immediately followed by an identifier
 
 ---
 
+
 <h2 id="errors-3-changes-from-pre-release-drafts">3. Changes from Pre-Release Drafts</h2>
+
 
 | Change | Notes |
 | :--- | :--- |

@@ -1,21 +1,21 @@
 /* Tailwind triggers the toolchain's CSS compiler; the docs theme supplies the
  * documentation shell styles. Add project CSS below as needed. */
 @import "tailwindcss";
-@import "@opentf/web-docs/theme";
+@import "@opentf/afw-docs/theme";
 
 /* STF's accent is indigo. The docs theme ships the Open Tech Foundation orange, which
- * web.opentechf.org and esrun.opentechf.org already use, and tsr.opentechf.org is green;
+ * afw.opentechf.org and esrun.opentechf.org already use, and tsr.opentechf.org is green;
  * overriding the theme's own tokens here recolours the documentation shell as well as this
  * stylesheet, so the site is one palette rather than two.
  *
  * Contrast against the theme's backgrounds: #4f46e5 on #ffffff is 6.3:1, and #8b93ff on
  * #020617 is 12.6:1 — both clear AA for body text. */
 :root {
-  --otfw-accent: #4f46e5;
-  --otfw-accent-contrast: #ffffff;
-  --otfw-accent-soft: rgba(79, 70, 229, 0.1);
-  --otfw-code-text: #4338ca;
-  --otfw-selection: rgba(79, 70, 229, 0.2);
+  --afw-accent: #4f46e5;
+  --afw-accent-contrast: #ffffff;
+  --afw-accent-soft: rgba(79, 70, 229, 0.1);
+  --afw-code-text: #4338ca;
+  --afw-selection: rgba(79, 70, 229, 0.2);
 
   --stf-bg: #ffffff;
   --stf-surface: #f8fafc;
@@ -27,11 +27,11 @@
 }
 
 [data-theme="dark"] {
-  --otfw-accent: #8b93ff;
-  --otfw-accent-contrast: #0b1220;
-  --otfw-accent-soft: rgba(139, 147, 255, 0.16);
-  --otfw-code-text: #c7d2fe;
-  --otfw-selection: rgba(139, 147, 255, 0.3);
+  --afw-accent: #8b93ff;
+  --afw-accent-contrast: #0b1220;
+  --afw-accent-soft: rgba(139, 147, 255, 0.16);
+  --afw-code-text: #c7d2fe;
+  --afw-selection: rgba(139, 147, 255, 0.3);
 
   --stf-bg: #020617;
   --stf-surface: #0b1220;
@@ -88,7 +88,7 @@ body {
 }
 
 .landing code {
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.9em;
 }
 
@@ -122,7 +122,7 @@ body {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 50%;
-  background: var(--otfw-accent);
+  background: var(--afw-accent);
 }
 
 .title {
@@ -135,7 +135,7 @@ body {
 }
 
 .grad {
-  background: linear-gradient(90deg, var(--otfw-accent), #a855f7);
+  background: linear-gradient(90deg, var(--afw-accent), #a855f7);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -168,8 +168,8 @@ body {
 }
 
 .btn-primary {
-  background: var(--otfw-accent);
-  color: var(--otfw-accent-contrast);
+  background: var(--afw-accent);
+  color: var(--afw-accent-contrast);
 }
 
 .btn-primary:hover {
@@ -182,8 +182,8 @@ body {
 }
 
 .btn-ghost:hover {
-  border-color: var(--otfw-accent);
-  color: var(--otfw-accent);
+  border-color: var(--afw-accent);
+  color: var(--afw-accent);
 }
 
 /* Code panel ------------------------------------------------------------- */
@@ -191,10 +191,10 @@ body {
 /* Custom elements are inline by default, which collapses a component host inside a grid.
  * `StfCode` is a pure wrapper, so its host is made layout-transparent and `.codeblock`
  * becomes the grid item itself — the convention the docs theme documents and uses for its
- * own link and navbar hosts. The host is addressed by the stable `web-<kebab>` class the
+ * own link and navbar hosts. The host is addressed by the stable `afw-<kebab>` class the
  * compiler stamps; the element tag is module-hashed and not a reliable selector. */
-.web-stf-code,
-.web-hero-panel {
+.afw-stf-code,
+.afw-hero-panel {
   display: contents;
 }
 
@@ -206,7 +206,7 @@ body {
   overflow: hidden;
   background: var(--code-bg);
   border: 1px solid var(--code-line);
-  border-radius: var(--otfw-radius);
+  border-radius: var(--afw-radius);
   box-shadow: 0 1.5rem 3rem -1.5rem rgba(2, 6, 23, 0.5);
 }
 
@@ -233,7 +233,7 @@ body {
 .code-tab {
   padding: 0.3rem 0.7rem;
   border: none;
-  border-radius: calc(var(--otfw-radius) - 0.25rem);
+  border-radius: calc(var(--afw-radius) - 0.25rem);
   background: transparent;
   color: #7c869c;
   font: inherit;
@@ -250,25 +250,25 @@ body {
  *
  * The label uses the accent's own contrast token. An earlier version set it to the panel's dark
  * background, on the strength of a contrast check run against the docs theme's default orange —
- * but this file overrides `--otfw-accent` to indigo forty lines up, so the real pair was #0b1020
+ * but this file overrides `--afw-accent` to indigo forty lines up, so the real pair was #0b1020
  * on #4f46e5, which is 3.01:1 and fails AA. The token exists precisely so this cannot be got
  * wrong by hand: #ffffff on #4f46e5 is 6.29:1, and #0b1220 on #8b93ff is 6.88:1. */
 .code-tab-on,
 .code-tab-on:hover {
-  background: var(--otfw-accent);
-  color: var(--otfw-accent-contrast);
+  background: var(--afw-accent);
+  color: var(--afw-accent-contrast);
   font-weight: 600;
 }
 
 /* Keyboard focus stays visible on a dark panel, where the UA's default outline usually is not. */
 .code-tab:focus-visible {
-  outline: 2px solid var(--otfw-accent);
+  outline: 2px solid var(--afw-accent);
   outline-offset: -2px;
 }
 
 .codeblock-name {
   color: #7c869c;
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.74rem;
 }
 
@@ -315,7 +315,7 @@ body {
   overflow-y: hidden;
   white-space: pre;
   color: #cbd5e1;
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.8rem;
   line-height: 1.75;
   scrollbar-width: thin;
@@ -368,7 +368,7 @@ body {
 .card {
   padding: 1.4rem;
   border: 1px solid var(--stf-border);
-  border-radius: var(--otfw-radius);
+  border-radius: var(--afw-radius);
   background: var(--stf-surface);
 }
 
@@ -396,7 +396,7 @@ body {
 .table-scroll {
   overflow-x: auto;
   border: 1px solid var(--stf-border);
-  border-radius: var(--otfw-radius);
+  border-radius: var(--afw-radius);
 }
 
 .table-scroll table {
@@ -422,7 +422,7 @@ body {
 }
 
 .table-scroll thead th:nth-child(2) {
-  color: var(--otfw-accent);
+  color: var(--afw-accent);
 }
 
 .table-scroll tbody th {
@@ -470,7 +470,7 @@ body {
 }
 
 .cmp-caveat a {
-  color: var(--otfw-accent);
+  color: var(--afw-accent);
 }
 
 /* Split section ---------------------------------------------------------- */
@@ -495,7 +495,7 @@ body {
 }
 
 .split-copy li code {
-  color: var(--otfw-accent);
+  color: var(--afw-accent);
 }
 
 .impl-name {
@@ -503,8 +503,8 @@ body {
 }
 
 .impl-score {
-  color: var(--otfw-accent);
-  font-family: var(--otfw-mono);
+  color: var(--afw-accent);
+  font-family: var(--afw-mono);
   font-size: 0.82rem;
 }
 
@@ -522,11 +522,11 @@ body {
  * that element's own declarations too. The values are the docs theme's dark palette verbatim,
  * so the footer matches the site in dark mode instead of being a second, nearby dark. */
 .otfw-footer {
-  --otfw-bg-surface: #0b1220;
-  --otfw-text: #e2e8f0;
-  --otfw-text-muted: #94a3b8;
-  --otfw-border: #1e293b;
-  --otfw-accent: #ff943d;
+  --afw-bg-surface: #0b1220;
+  --afw-text: #e2e8f0;
+  --afw-text-muted: #94a3b8;
+  --afw-border: #1e293b;
+  --afw-accent: #ff943d;
 }
 
 /* The shell and inner row come from the docs theme; these are the org pieces tsr and the
@@ -542,13 +542,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--otfw-text);
+  color: var(--afw-text);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .otfw-footer-org-link:hover {
-  color: var(--otfw-accent);
+  color: var(--afw-accent);
 }
 
 .otfw-footer-org-logo {
@@ -559,17 +559,17 @@ body {
 }
 
 .otfw-footer-license {
-  color: var(--otfw-text-muted);
+  color: var(--afw-text-muted);
 }
 
-/* The badge keeps the OTF Web brand colours in both themes; it is a mark, not furniture. */
+/* The badge keeps its brand colours in both themes; it is a mark, not furniture. */
 .otfw-footer-badge {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   gap: 0.65rem;
   padding: 0.45rem 0.95rem 0.45rem 0.55rem;
-  border: 1px solid var(--otfw-border);
+  border: 1px solid var(--afw-border);
   border-radius: 9999px;
   background: #ffffff;
   text-decoration: none;
@@ -578,7 +578,7 @@ body {
 }
 
 .otfw-footer-badge:hover {
-  border-color: var(--otfw-accent);
+  border-color: var(--afw-accent);
 }
 
 .otfw-footer-badge-mark {
@@ -602,17 +602,10 @@ body {
 }
 
 .otfw-footer-badge-brand {
+  color: #000000;
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-}
-
-.otfw-footer-badge-brand-otf {
-  color: #000000;
-}
-
-.otfw-footer-badge-brand-web {
-  color: #ff851b;
 }
 
 /* Placeholder routes ----------------------------------------------------- */
@@ -620,7 +613,7 @@ body {
 .placeholder {
   padding: 1.75rem;
   border: 1px dashed var(--stf-border-strong);
-  border-radius: var(--otfw-radius);
+  border-radius: var(--afw-radius);
   color: var(--stf-muted);
   line-height: 1.65;
 }
@@ -631,7 +624,7 @@ body {
   overflow-x: auto;
   background: var(--stf-surface);
   border: 1px solid var(--stf-border);
-  border-radius: var(--otfw-radius);
+  border-radius: var(--afw-radius);
   color: var(--stf-text);
   font-size: 0.83rem;
 }
@@ -646,14 +639,6 @@ body {
     padding: 3rem 0;
   }
 
-}
-
-/* Playground -------------------------------------------------------------- */
-
-/* `Output` is a pure wrapper component, and a component host is an inline custom element —
- * inside the pane that collapses it to nothing. Same rule as the landing page's code panel. */
-.web-output {
-  display: contents;
 }
 
 /* Playground ------------------------------------------------------------- */
@@ -678,7 +663,7 @@ body {
   --pg-text: var(--stf-text);
   --pg-muted: var(--stf-muted);
   --pg-faint: var(--stf-faint);
-  --pg-accent: var(--otfw-accent);
+  --pg-accent: var(--afw-accent);
 
   --pg-good: #15803d;
   --pg-warn: #b45309;
@@ -710,7 +695,7 @@ body {
 .playground {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--otfw-navbar-height, 3.75rem));
+  min-height: calc(100vh - var(--afw-navbar-height, 3.75rem));
 }
 
 .playground .section {
@@ -801,7 +786,7 @@ body {
  * not set the height of the whole row. */
 .pg-card-bad .pg-card-figure {
   color: var(--pg-bad);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 1rem;
   letter-spacing: 0;
 }
@@ -874,7 +859,7 @@ body {
 
 .pg-row-raw {
   color: var(--pg-text);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
@@ -885,7 +870,7 @@ body {
 .pg-row-gz {
   grid-column: 3;
   color: var(--pg-faint);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -981,7 +966,7 @@ body {
   overflow: hidden;
   background: var(--pg-surface);
   border: 1px solid var(--pg-border);
-  border-radius: var(--otfw-radius);
+  border-radius: var(--afw-radius);
 }
 
 .pg-bar {
@@ -996,7 +981,7 @@ body {
 
 .pg-name {
   color: var(--pg-muted);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.74rem;
 }
 
@@ -1031,7 +1016,7 @@ body {
 
 .pg-chip-on {
   border-color: var(--pg-accent);
-  background: var(--otfw-accent-soft);
+  background: var(--afw-accent-soft);
   color: var(--pg-accent);
 }
 
@@ -1068,7 +1053,7 @@ body {
   overflow: auto;
   background: var(--pg-code-bg);
   color: var(--pg-code-text);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.79rem;
   line-height: 1.7;
   white-space: pre;
@@ -1099,7 +1084,7 @@ body {
 .pg-refused-body {
   margin: 0 0 0.9rem;
   color: #cbd5e1;
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.76rem;
   line-height: 1.65;
 }
@@ -1108,7 +1093,7 @@ body {
   margin: 0 0 0.9rem;
   padding-left: 1rem;
   color: #cbd5e1;
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.72rem;
   line-height: 1.6;
 }
@@ -1121,7 +1106,7 @@ body {
   border-bottom: 1px solid var(--pg-border);
   background: var(--pg-code-bg);
   color: var(--pg-code-text);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.78rem;
   line-height: 1.65;
   resize: none;
@@ -1314,7 +1299,7 @@ body {
 
 .pg-path {
   color: var(--pg-text);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.73rem;
 }
 
@@ -1322,7 +1307,7 @@ body {
   margin-left: 0.4rem;
   padding: 0.05rem 0.35rem;
   border-radius: 0.25rem;
-  background: var(--otfw-accent-soft);
+  background: var(--afw-accent-soft);
   color: var(--pg-accent);
   font-size: 0.68rem;
 }
@@ -1368,7 +1353,7 @@ body {
 }
 
 .pg-table .pg-num {
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   text-align: right;
 }
 
@@ -1402,7 +1387,7 @@ body {
 .pg-lineno {
   min-width: 1.5rem;
   color: var(--pg-faint);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   text-align: right;
 }
 
@@ -1412,7 +1397,7 @@ body {
 
 .pg-record-err {
   color: var(--pg-bad);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   font-size: 0.7rem;
   text-decoration: none;
 }
@@ -1423,7 +1408,7 @@ body {
 
 .pg-record-text {
   color: var(--pg-text);
-  font-family: var(--otfw-mono);
+  font-family: var(--afw-mono);
   overflow-wrap: anywhere;
 }
 
@@ -1476,18 +1461,18 @@ body {
 
 .spec-toc {
   position: sticky;
-  top: var(--otfw-navbar-height, 3.75rem);
+  top: var(--afw-navbar-height, 3.75rem);
   align-self: start;
-  max-height: calc(100vh - var(--otfw-navbar-height, 3.75rem));
+  max-height: calc(100vh - var(--afw-navbar-height, 3.75rem));
   padding: 1.75rem 0.5rem 2rem 0;
   overflow-y: auto;
-  border-right: 1px solid var(--otfw-border);
+  border-right: 1px solid var(--afw-border);
   font-size: 0.8rem;
 }
 
 .spec-toc-title {
   margin: 0 0 0.9rem;
-  color: var(--otfw-text);
+  color: var(--afw-text);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -1497,14 +1482,14 @@ body {
 .spec-toc-group + .spec-toc-group {
   margin-top: 1.4rem;
   padding-top: 1.1rem;
-  border-top: 1px solid var(--otfw-border);
+  border-top: 1px solid var(--afw-border);
 }
 
 /* The note, not the document title, because the first entry in each group *is* the title — the
  * rail would otherwise say "STF Stream 1.0" twice in a row. */
 .spec-toc-group-note {
   margin: 0 0 0.5rem;
-  color: var(--otfw-text-muted);
+  color: var(--afw-text-muted);
   font-size: 0.7rem;
   line-height: 1.45;
 }
@@ -1523,19 +1508,19 @@ body {
   display: block;
   padding: 0.24rem 0.6rem;
   border-left: 2px solid transparent;
-  color: var(--otfw-text-muted);
+  color: var(--afw-text-muted);
   line-height: 1.4;
   text-decoration: none;
 }
 
 .spec-toc-link:hover {
-  color: var(--otfw-text);
+  color: var(--afw-text);
 }
 
 /* Scroll-spy marks position with a rule and a weight, never colour alone. */
 .spec-toc-on {
-  border-left-color: var(--otfw-accent);
-  color: var(--otfw-text);
+  border-left-color: var(--afw-accent);
+  color: var(--afw-text);
   font-weight: 600;
 }
 
@@ -1552,7 +1537,7 @@ body {
 .spec-head {
   margin-bottom: 2.5rem;
   padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--otfw-border);
+  border-bottom: 1px solid var(--afw-border);
 }
 
 .spec-status {
@@ -1561,15 +1546,15 @@ body {
   gap: 0.65rem;
   align-items: center;
   margin: 0 0 0.85rem;
-  color: var(--otfw-text-muted);
+  color: var(--afw-text-muted);
   font-size: 0.76rem;
 }
 
 .spec-badge {
   padding: 0.15rem 0.5rem;
   border-radius: 9999px;
-  background: var(--otfw-accent-soft);
-  color: var(--otfw-accent);
+  background: var(--afw-accent-soft);
+  color: var(--afw-accent);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1582,7 +1567,7 @@ body {
 .spec-lede {
   max-width: 62ch;
   margin: 0;
-  color: var(--otfw-text-muted);
+  color: var(--afw-text-muted);
   line-height: 1.65;
 }
 
@@ -1597,14 +1582,14 @@ body {
 
 .spec .spec-doc-note {
   margin: -0.35rem 0 2rem;
-  color: var(--otfw-text-muted);
+  color: var(--afw-text-muted);
   font-size: 0.85rem;
 }
 
 .spec .spec-rule {
   margin: 4rem 0 2.5rem;
   border: 0;
-  border-top: 2px solid var(--otfw-border);
+  border-top: 2px solid var(--afw-border);
 }
 
 @media (max-width: 1080px) {
@@ -1620,7 +1605,7 @@ body {
     max-height: 22rem;
     padding: 1.25rem 0;
     border-right: none;
-    border-bottom: 1px solid var(--otfw-border);
+    border-bottom: 1px solid var(--afw-border);
   }
 }
 
@@ -1629,9 +1614,9 @@ body {
 .spec-alert {
   margin: 1.5rem 0;
   padding: 0.85rem 1.1rem;
-  border-left: 3px solid var(--otfw-border);
-  border-radius: 0 var(--otfw-radius) var(--otfw-radius) 0;
-  background: var(--otfw-bg-surface);
+  border-left: 3px solid var(--afw-border);
+  border-radius: 0 var(--afw-radius) var(--afw-radius) 0;
+  background: var(--afw-bg-surface);
 }
 
 .spec-alert > :first-child {
@@ -1644,7 +1629,7 @@ body {
 
 .spec-alert-warning,
 .spec-alert-caution {
-  border-left-color: var(--otfw-accent);
+  border-left-color: var(--afw-accent);
 }
 
 /* A section reference that cannot be followed in one click is a citation, not a link. */
@@ -1654,5 +1639,5 @@ body {
 }
 
 .norm-ref:hover code {
-  color: var(--otfw-accent);
+  color: var(--afw-accent);
 }

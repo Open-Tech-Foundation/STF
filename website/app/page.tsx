@@ -4,7 +4,7 @@
 // grid with copy beside a code panel, a "why" card grid, a comparison table with a legend,
 // and a two-column split for the configuration example. Detail belongs in /docs.
 
-import { RawHtml } from "@opentf/web";
+import { RawHtml } from "@opentf/afw";
 
 import { highlightToHtml, type TokenKind } from "../lib/highlight.ts";
 

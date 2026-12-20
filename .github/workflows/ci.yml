@@ -126,13 +126,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # The site is a bun project — bun.lock is its lockfile, and npm would ignore it.
-      - uses: oven-sh/setup-bun@v2
+      # The site is a pnpm project on AFW/esdev — pnpm-lock.yaml is its lockfile, and
+      # esdev (the build toolchain) is a binary, not an npm package.
+      - uses: pnpm/action-setup@v4
         with:
-          bun-version: latest
-      - run: bun install --frozen-lockfile
+          version: 12.5.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - name: Install esdev
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
+          echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile
         working-directory: website
-      - run: bun run build
+      - run: pnpm run build
         working-directory: website
 
   vscode:

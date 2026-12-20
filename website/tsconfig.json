@@ -8,8 +8,9 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "jsx": "preserve",
-    "jsxImportSource": "@opentf/web",
+    "jsxImportSource": "@opentf/afw",
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
@@ -19,6 +20,7 @@
   },
   "include": [
     "app",
-    "otfw.config.js"
+    "components",
+    "afw.config.js"
   ]
 }
