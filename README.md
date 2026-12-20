@@ -93,7 +93,7 @@ a string can never satisfy a `DECIMAL` expectation.
 | **Python** | **258/258** | |
 | **Go** | **258/258** | |
 
-All four implement the same eleven-kind data model, exact error codes, Canonical Form, and the
+All four implement the same fourteen-kind data model, exact error codes, Canonical Form, and the
 stream profile, and all four verify `parse(serialize(parse(input)))` on every value case.
 
 ## Command-Line Tool

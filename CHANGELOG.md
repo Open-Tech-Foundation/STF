@@ -27,6 +27,13 @@ the reference implementations may change incompatibly at any time.
   its built-in `stf` language instead of the hand-written tokenizer formerly in
   `website/lib/highlight.ts` (now a thin wrapper). The previous panel palette is preserved
   through `--sh-*` variables scoped to `.codeblock`/`.pg-output` in `website/app/global.css`.
+- **Docs correctness fixes** — “eleven value kinds” corrected to fourteen (spec §3) in the
+  data-model meta description, the generated `llms.txt` via it, and the root README; the
+  data-model sentinel example split into two fences (it was two documents in one block);
+  Geometry/Time/Duration promoted to peer headings on the constructors page; every error
+  code on the errors page now carries an anchor (`#err-invalid-number`, …) so the
+  playground’s error links resolve to the entry; `website/README.md` no longer claims
+  YAML/TOML/JSON5/NDJSON conversion is unwired in the playground.
 - **Playground lossiness/conversion now handles Geometry, Time, and Duration** — the three
   kinds added after the original eleven had no case in `website/lib/lossiness.ts` or
   `website/lib/formats.ts`, so they were reported as surviving every format while YAML/TOML

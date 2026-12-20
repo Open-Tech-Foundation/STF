@@ -44,8 +44,9 @@ pnpm run build    # static site into dist/ (esdev build, prerendered)
   the source of truth, so a change to the specification needs a matching edit here. Whether to
   generate instead is still open. (`app/spec/` *is* generated — run `tsr spec` after editing
   `doc/`.)
-- **The playground converts to JSON, tagged kinds, canonical form, and formatted STF.** YAML,
-  TOML, JSON5, NDJSON, MessagePack, and CBOR are not wired up yet, and neither is a share link.
+- **The playground converts to JSON, JSON5, JSONC, YAML, TOML, and NDJSON, plus tagged kinds,
+  canonical form, and formatted STF.** MessagePack and CBOR are not wired up yet, and neither
+  is a share link.
 - **The playground depends on `../ref-impl/js` through a `file:` dependency.** When that package
   is published, only `website/package.json` changes.
 - **`site.url`** in `afw.config.js` is provisional (`stf.opentechf.org`), and no workflow

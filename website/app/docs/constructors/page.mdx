@@ -90,7 +90,7 @@ TIMESTAMP(2026-01-15T10:30:00.123456789+05:30)
   time libraries cannot represent it and admitting it would make round-tripping
   implementation-dependent.
 
-### `Geometry` — generic coordinate geometry
+## `Geometry` — generic coordinate geometry
 
 Generic, not GIS — GeoJSON/WKT/WKB are interoperability outputs, not the definition. `Geometry` represents points/shapes in an arbitrary `[x,y]` space (geo, screen/UI, CAD, game, graphics).
 
@@ -111,7 +111,7 @@ finite numbers, correct nesting, `LineString` ≥2, `Polygon` ring ≥4 and clos
 
 `toJSON()` / `toGeoJSON()` / `toGeo()` emits GeoJSON `{"type":"Point","coordinates":[…]}` for Geometry; there is no inference — plain `{type,coordinates}` objects remain plain Objects. Call `toGeo(geometry)` to produce GeoJSON for consumption.
 
-### `Time` — time of day
+## `Time` — time of day
 
 ```stf
 Time("09:30")
@@ -123,7 +123,7 @@ Quoted `HH:mm` with optional `:ss` and `.<1-9 fraction>`, or bare `HH:mm` for er
 quoted. `00-23:00-59[:00-59]`, no zone — timezone-aware values belong to `TIMESTAMP`. Bare `TIME(...)`
 is the upper-case alias. Invalid: `Time("24:00")`, `Time("12:60")`, `Time("abc")`.
 
-### `Duration` — elapsed time
+## `Duration` — elapsed time
 
 ```stf
 Duration("PT30S")

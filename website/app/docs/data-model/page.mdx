@@ -1,6 +1,6 @@
 ---
 title: Data model
-description: The eleven value kinds, why they must stay distinct, and how equality is defined.
+description: The fourteen value kinds, why they must stay distinct, and how equality is defined.
 ---
 
 # Data model
@@ -37,8 +37,13 @@ In particular, an implementation **must not** encode `BigInt`, `Decimal`, `Date`
 
 ```stf
 { price: DECIMAL(1.5) }        # a Decimal
-{ price: `$decimal:1.5` }      # a String that merely looks like one — non-conformant as a
-                               # representation of the value above
+```
+
+The same-looking string is a different document — and non-conformant as a representation of
+the value above:
+
+```stf
+{ price: `$decimal:1.5` }      # a String that merely looks like a Decimal
 ```
 
 An in-band sentinel makes a user-authored string indistinguishable from a typed value, silently
