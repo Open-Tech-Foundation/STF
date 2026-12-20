@@ -20,6 +20,12 @@ run = "bun website/scripts/gen-spec.ts"
 [tasks.spec-check]
 run = "bun website/scripts/gen-spec.ts --check"
 
+# The website dev server. Runs from website/, where its esdev.json and node_modules live;
+# the port (3001) is configured there, which is also the base URL shots.mjs defaults to.
+[tasks.site]
+run = "esdev start"
+dir = "website"
+
 # Screenshots of the running site, light and dark. Playwright lives in the workspace root rather
 # than in website/ on purpose: the deploy runs `pnpm install` inside website/, and a browser
 # automation library has no business being resolved on a build host that will never open a browser.
