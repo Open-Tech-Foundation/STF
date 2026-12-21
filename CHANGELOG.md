@@ -34,6 +34,13 @@ the reference implementations may change incompatibly at any time.
   code on the errors page now carries an anchor (`#err-invalid-number`, …) so the
   playground’s error links resolve to the entry; `website/README.md` no longer claims
   YAML/TOML/JSON5/NDJSON conversion is unwired in the playground.
+- **SEO metadata, share image, and a 404 page** — the root layout now carries the inherited
+  metadata defaults (title template “%s — STF”, default description, `og:site_name`, Twitter
+  `summary_large_image`, WebSite JSON-LD, favicon/apple-touch-icon links), every route
+  declares a branded 1200×630 share image (`website/public/og.png`, generated in the landing
+  palette) via `og:image`, and unknown URLs serve a branded `noindex` 404 page
+  (`website/app/404.tsx`) through wrangler’s `not_found_handling`, with `html_handling`
+  set to `drop-trailing-slash` to match the canonical/sitemap URL form.
 - **Accessibility fixes across the site, and the playground’s blank Convert pane** — an axe
   WCAG A/AA audit (all 12 routes, both themes) found contrast failures, unlabelled controls,
   colour-only links, missing skip link/metadata, and tab widgets without keyboard support.

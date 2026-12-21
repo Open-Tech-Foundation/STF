@@ -3,5 +3,11 @@
   "compatibility_date": "2026-06-15",
   "assets": {
     "directory": "./dist",
+    // Every route is prerendered to <path>/index.html and the sitemap/canonicals
+    // name it without a trailing slash: serve /docs as listed, not /docs/.
+    "html_handling": "drop-trailing-slash",
+    // An unknown URL answers 404 with dist/404.html (app/404.tsx), not a 200
+    // copy of the homepage for crawlers to index as a duplicate.
+    "not_found_handling": "404-page",
   },
 }
