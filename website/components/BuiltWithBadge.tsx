@@ -39,7 +39,6 @@ export default function BuiltWithBadge() {
       target="_blank"
       rel="noreferrer"
       class="site-footer-badge"
-      aria-label="Built with AFW"
     >
       <DocsMark />
       <span class="site-footer-badge-copy">

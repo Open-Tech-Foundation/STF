@@ -98,6 +98,7 @@ export default function SpecLayout(props: { children: unknown }) {
                     activeId === entry.id ? "spec-toc-link spec-toc-on" : "spec-toc-link"
                   }
                   href={`#${entry.id}`}
+                  aria-current={activeId === entry.id ? "true" : undefined}
                 >
                   {entry.text}
                 </a>

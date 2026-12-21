@@ -8,6 +8,14 @@ import { RawHtml } from "@opentf/afw";
 
 import { highlightToHtml } from "../lib/highlight.ts";
 
+// The shell's <title>/description in index.html do not survive prerendering for
+// non-MDX pages, so the home page states its own (as tsr's landing page does).
+export const metadata = {
+  title: { absolute: "STF — Structured Text Format" },
+  description:
+    "STF is a human-readable data format with explicit types: dates, decimals, big integers, and binary are part of the syntax, not string conventions.",
+};
+
 export default function Home() {
   return (
     <main class="landing">
@@ -171,7 +179,7 @@ function StfCode(props: { name: string; source: string }) {
       <div class="codeblock-bar">
         <span class="codeblock-name">{props.name}</span>
       </div>
-      <pre>
+      <pre tabindex={0}>
         <RawHtml html={highlightToHtml(props.source)} />
       </pre>
     </div>
@@ -220,14 +228,35 @@ function HeroPanel() {
     active === "stream" ? "codeblock-pane" : "codeblock-pane codeblock-pane-off",
   );
 
+  // APG tablist keyboard pattern: only the selected tab is in the tab order, and
+  // Arrow/Home/End move selection (activating, since the panes swap instantly).
+  const documentTabIndex = $derived(active === "document" ? 0 : -1);
+  const streamTabIndex = $derived(active === "stream" ? 0 : -1);
+
+  function onTabKeydown(e: KeyboardEvent) {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const next =
+      e.key === "End" ||
+      (e.key === "ArrowRight" && active === "document") ||
+      (e.key === "ArrowLeft" && active === "stream")
+        ? "stream"
+        : "document";
+    active = next;
+    document
+      .getElementById(next === "document" ? "hero-tab-document" : "hero-tab-stream")
+      ?.focus();
+  }
+
   return (
     <div class="codeblock">
       <div class="codeblock-bar codeblock-bar-tabs">
-        <div class="code-tabs" role="tablist" aria-label="Example">
+        <div class="code-tabs" role="tablist" aria-label="Example" onkeydown={onTabKeydown}>
           <button
             type="button"
             role="tab"
             id="hero-tab-document"
+            tabindex={documentTabIndex}
             aria-selected={documentSelected}
             aria-controls="hero-pane-document"
             class={active === "document" ? "code-tab code-tab-on" : "code-tab"}
@@ -239,6 +268,7 @@ function HeroPanel() {
             type="button"
             role="tab"
             id="hero-tab-stream"
+            tabindex={streamTabIndex}
             aria-selected={streamSelected}
             aria-controls="hero-pane-stream"
             class={active === "stream" ? "code-tab code-tab-on" : "code-tab"}
@@ -261,7 +291,7 @@ function HeroPanel() {
           role="tabpanel"
           aria-labelledby="hero-tab-document"
         >
-          <pre>
+          <pre tabindex={0}>
             <RawHtml html={documentHtml} />
           </pre>
           <p class="codeblock-caption">One root object. Every value carries its own kind.</p>
@@ -273,7 +303,7 @@ function HeroPanel() {
           role="tabpanel"
           aria-labelledby="hero-tab-stream"
         >
-          <pre>
+          <pre tabindex={0}>
             <RawHtml html={streamHtml} />
           </pre>
           <p class="codeblock-caption">

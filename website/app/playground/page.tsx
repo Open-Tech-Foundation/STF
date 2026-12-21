@@ -125,6 +125,13 @@ function errorHref(code: string): string {
   return `/docs/errors#${code.toLowerCase().replace(/_/g, "-")}`;
 }
 
+// Per-page metadata (see app/page.tsx on why the shell's head tags are not enough).
+export const metadata = {
+  title: { absolute: "Playground — STF" },
+  description:
+    "Convert STF to JSON, JSON5, YAML, TOML, and NDJSON in your browser — and see which values survive, degrade, or are refused.",
+};
+
 export default function Playground() {
   let source = $state(SAMPLES[0].source);
   let mode = $state<Mode>("document");
@@ -411,6 +418,8 @@ export default function Playground() {
         // change. Only the linter is swapped: a stream is many documents, and linting it as one
         // would report line 2 as trailing content and mark the whole file bad.
         stfBase(),
+        // CodeMirror's contenteditable has no accessible name of its own.
+        EditorView.contentAttributes.of({ "aria-label": "STF document editor" }),
         // The squiggle is the reference parser's error at its own offset — the stream grammar
         // only decides colour.
         linting.of(stfLinter(parseError)),
@@ -443,6 +452,26 @@ export default function Playground() {
       if (current === source) sizes = rows;
     });
   });
+
+  // APG tablist keyboard pattern for the tool tabs: roving tabindex (below) plus
+  // Arrow/Home/End, skipping the tabs stream mode disables.
+  function onTabKeydown(e: KeyboardEvent) {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+    const enabled = TABS.filter(
+      (t) => !(mode === "stream" && t.id !== "convert" && t.id !== "import"),
+    );
+    const current = Math.max(0, enabled.findIndex((t) => t.id === tab));
+    const next =
+      e.key === "Home"
+        ? enabled[0]
+        : e.key === "End"
+          ? enabled[enabled.length - 1]
+          : enabled[(current + (e.key === "ArrowRight" ? 1 : -1) + enabled.length) % enabled.length];
+    if (!next) return;
+    e.preventDefault();
+    tab = next.id;
+    document.querySelector<HTMLElement>(`[data-pg-tab="${next.id}"]`)?.focus();
+  }
 
   function setMode(next: Mode) {
     if (next === mode) return;
@@ -486,6 +515,7 @@ export default function Playground() {
 
   return (
     <main class="landing playground">
+      <h1 class="sr-only">Playground</h1>
       <section class="section">
         <div class="container">
           <header class="pg-header">
@@ -594,7 +624,9 @@ export default function Playground() {
               <div class="pg-editor" ref={editorHost} />
 
               <div class="pg-status">
-                <span class={statusClass}>{statusText}</span>
+                <span class={statusClass} role="status">
+                  {statusText}
+                </span>
                 {showStatusLink ? (
                   <a class="pg-errlink" href={statusHref}>
                     what this means
@@ -604,10 +636,14 @@ export default function Playground() {
             </div>
 
             <div class="pg-pane">
-              <div class="pg-tabs">
+              <div class="pg-tabs" role="tablist" aria-label="Playground tools" onkeydown={onTabKeydown}>
                 {TABS.map((t) => (
                   <button
                     type="button"
+                    role="tab"
+                    data-pg-tab={t.id}
+                    tabindex={tab === t.id ? 0 : -1}
+                    aria-selected={tab === t.id ? "true" : "false"}
                     class={tab === t.id ? "pg-tab pg-tab-on" : "pg-tab"}
                     disabled={mode === "stream" && t.id !== "convert" && t.id !== "import"}
                     onclick={() => (tab = t.id)}
@@ -675,14 +711,22 @@ export default function Playground() {
 // -----------------------------------------------------------------------------------------------
 
 function ConvertTab(props: any) {
+  // `props.outcome` is briefly null while the child element hydrates before the parent
+  // has pushed its derived prop down — reading `.output` off it crashed the tab on
+  // every load (the pane stayed empty), the crash this page's header warns about.
   const refusedTitle = $derived(`Not representable in ${props.targetLabel}`);
-  const errorText = $derived(props.outcome.convertError ?? "");
-  const output = $derived(props.outcome.output ?? "");
+  const errorText = $derived(props.outcome?.convertError ?? "");
+  const output = $derived(props.outcome?.output ?? "");
   const highlighted = $derived(props.outputIsStf ? highlightToHtml(output) : "");
 
   const policyGroupLabel = $derived(
     `What to do with values ${props.targetLabel} cannot hold`,
   );
+
+  // Same transient: until the parent's prop lands, this read false on the client
+  // against the server's true (JSON is the default target), flipping a hydration
+  // region. Defaulting to the server's initial value keeps the regions aligned.
+  const isFormatTarget = $derived(props.isFormatTarget ?? true);
 
   /**
    * What the chosen policy means, in this document's terms.
@@ -703,6 +747,7 @@ function ConvertTab(props: any) {
       <div class="pg-bar">
         <select
           class="pg-select"
+          aria-label="Conversion target"
           onchange={(e: Event) => props.onTarget((e.currentTarget as HTMLSelectElement).value)}
         >
           {TARGETS.map((t) => (
@@ -716,7 +761,7 @@ function ConvertTab(props: any) {
           * the names `stf convert` uses and they are worth learning, but they say nothing to
           * someone meeting them for the first time — so the name moves to the note below, where
           * there is room to say which CLI flag it corresponds to. */}
-        {props.isFormatTarget ? (
+        {isFormatTarget ? (
           <div class="pg-toggle" role="group" aria-label={policyGroupLabel}>
             <button
               type="button"
@@ -735,21 +780,21 @@ function ConvertTab(props: any) {
           </div>
         ) : null}
 
-        <button type="button" class="pg-chip" disabled={!props.outcome.output} onclick={props.onCopy}>
+        <button type="button" class="pg-chip" disabled={!props.outcome?.output} onclick={props.onCopy}>
           {props.copied ? "Copied" : "Copy"}
         </button>
       </div>
 
-      {props.outcome.parseError ? (
+      {props.outcome?.parseError ? (
         <div class="pg-output pg-empty">
           The document does not parse, so there is nothing to convert.
         </div>
-      ) : props.outcome.convertError ? (
+      ) : props.outcome?.convertError ? (
         <div class="pg-output pg-refused">
           <p class="pg-refused-title">{refusedTitle}</p>
           <p class="pg-refused-body">{errorText}</p>
           <ul class="pg-blocking">
-            {props.blocking.map((line: string) => (
+            {(props.blocking ?? []).map((line: string) => (
               <li>{line}</li>
             ))}
           </ul>
@@ -768,7 +813,7 @@ function ConvertTab(props: any) {
 
       <div class="pg-status">
         <span class="pg-note">{props.targetNote}</span>
-        {props.isFormatTarget ? <span class="pg-note pg-note-policy">{policyNote}</span> : null}
+        {isFormatTarget ? <span class="pg-note pg-note-policy">{policyNote}</span> : null}
       </div>
     </div>
   );
@@ -909,6 +954,7 @@ function ImportTab(props: any) {
       <div class="pg-bar">
         <select
           class="pg-select"
+          aria-label="Import format"
           onchange={(e: Event) => props.onFormat((e.currentTarget as HTMLSelectElement).value)}
         >
           {FORMATS.map((f) => (
@@ -925,6 +971,7 @@ function ImportTab(props: any) {
       <textarea
         class="pg-textarea"
         spellcheck={false}
+        aria-label="Text to convert to STF"
         placeholder="Paste JSON, JSON5, JSONC, YAML, TOML or NDJSON here."
         oninput={(e: Event) => props.onText((e.currentTarget as HTMLTextAreaElement).value)}
       >

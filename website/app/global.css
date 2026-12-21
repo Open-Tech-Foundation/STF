@@ -23,7 +23,8 @@
   --stf-border-strong: #cbd5e1;
   --stf-text: #0f172a;
   --stf-muted: #64748b;
-  --stf-faint: #94a3b8;
+  /* AA on white and on --stf-surface (4.76:1 / 4.55:1); the old #94a3b8 was 2.56:1. */
+  --stf-faint: #64748b;
 }
 
 [data-theme="dark"] {
@@ -39,11 +40,46 @@
   --stf-border-strong: #334155;
   --stf-text: #e2e8f0;
   --stf-muted: #94a3b8;
-  --stf-faint: #64748b;
+  /* AA on --stf-bg (5.53:1); the old #64748b was 4.24:1 there. */
+  --stf-faint: #7a8799;
+}
+
+/* Docs-theme code colours that ship below AA (the tsr site fixes the same two):
+ * light `--sh-comment` at 4.27:1 and the code-block language label at 3.5:1 (light) /
+ * 4.47:1 (dark). */
+:root[data-theme="light"] {
+  --sh-comment: #5b6478;
+  --afw-code-block-muted: #5b6470;
+  /* The theme's method colour (#9165e2, 3.82:1 on the code background) as used by
+   * shell fences on the CLI page. */
+  --sh-method: #7a4fd0;
+}
+:root[data-theme="dark"] {
+  --afw-code-block-muted: #9aa4ad;
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* Skip link: hidden until focused, then lands on #main (the shell body). */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--afw-accent);
+  color: var(--afw-accent-contrast);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  left: 0;
+  outline: 2px solid var(--afw-accent);
+  outline-offset: 2px;
 }
 
 body {
@@ -186,6 +222,14 @@ body {
   color: var(--afw-accent);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .code-tab,
+  .site-footer-badge {
+    transition: none;
+  }
+}
+
 /* Code panel ------------------------------------------------------------- */
 
 /* Custom elements are inline by default, which collapses a component host inside a grid.
@@ -308,6 +352,12 @@ body {
   line-height: 1.55;
 }
 
+/* The panels scroll horizontally at narrow widths; make that keyboard-reachable. */
+.codeblock pre:focus-visible {
+  outline: 2px solid var(--afw-accent);
+  outline-offset: -2px;
+}
+
 .codeblock pre {
   margin: 0;
   padding: 1.1rem 1.25rem 1.35rem;
@@ -328,7 +378,8 @@ body {
  * meaning: constructors are `keyword`, `@directives` are `decorator`, keys tokenize
  * as `variable`, and the fragments of a timestamp payload stay number-coloured. */
 .codeblock {
-  --sh-comment: #5b6478;
+  /* #8492ab is 6.02:1 on the panel background; the old #5b6478 was 3.19:1. */
+  --sh-comment: #8492ab;
   --sh-string: #7dd3fc;
   --sh-number: #fbbf24;
   --sh-constant: #fbbf24;
@@ -463,6 +514,9 @@ body {
 
 .cmp-caveat a {
   color: var(--afw-accent);
+  /* Not colour alone: the caveat text is muted, so the accent delta is small. */
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Split section ---------------------------------------------------------- */
@@ -633,7 +687,9 @@ body {
   color: #000000;
 }
 .site-footer-badge-accent {
-  color: var(--afw-accent, #ff7a00);
+  /* Fixed, not var(--afw-accent): the badge background is white in both themes, and
+   * the dark-theme accent (#8b93ff) is only 2.72:1 on it. This indigo is 6.29:1. */
+  color: #4f46e5;
 }
 
 /* Placeholder routes ----------------------------------------------------- */
@@ -1148,7 +1204,7 @@ body {
 /* Syntax colours, always on the dark code surface. Same `--sh-*` palette as the
  * landing code panels (see .codeblock above). */
 .playground .pg-output {
-  --sh-comment: #5b6478;
+  --sh-comment: #8492ab;
   --sh-string: #7dd3fc;
   --sh-number: #fbbf24;
   --sh-constant: #fbbf24;

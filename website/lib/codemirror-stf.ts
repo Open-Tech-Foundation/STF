@@ -117,7 +117,7 @@ const stfParser: StreamParser<State> = {
 
 /** The colours the landing page's code panels use. */
 const highlightStyle = HighlightStyle.define([
-  { tag: tags.comment, color: "#5b6478", fontStyle: "italic" },
+  { tag: tags.comment, color: "#8492ab", fontStyle: "italic" },
   { tag: tags.meta, color: "#c084fc" },
   { tag: tags.propertyName, color: "#e2e8f0" },
   { tag: tags.string, color: "#7dd3fc" },
@@ -152,7 +152,7 @@ const theme = EditorView.theme(
     "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection": {
       backgroundColor: "#26315c",
     },
-    ".cm-gutters": { backgroundColor: "#0b1020", color: "#3b4463", border: "none" },
+    ".cm-gutters": { backgroundColor: "#0b1020", color: "#7c869c", border: "none" },
     ".cm-activeLine": { backgroundColor: "#131a3355" },
     ".cm-activeLineGutter": { backgroundColor: "transparent", color: "#8b93ff" },
     ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px 0 12px" },

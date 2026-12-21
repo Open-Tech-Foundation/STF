@@ -34,6 +34,20 @@ the reference implementations may change incompatibly at any time.
   code on the errors page now carries an anchor (`#err-invalid-number`, …) so the
   playground’s error links resolve to the entry; `website/README.md` no longer claims
   YAML/TOML/JSON5/NDJSON conversion is unwired in the playground.
+- **Accessibility fixes across the site, and the playground’s blank Convert pane** — an axe
+  WCAG A/AA audit (all 12 routes, both themes) found contrast failures, unlabelled controls,
+  colour-only links, missing skip link/metadata, and tab widgets without keyboard support.
+  Fixed: AA-passing `--stf-faint`, code-comment, editor-gutter, badge-accent, and docs-theme
+  (`--sh-comment`, code-block label, `--sh-method`) colours; labels for the playground
+  selects/textarea/editor; `role="status"` on the playground status line; roving-tabindex
+  Arrow/Home/End support on the hero and playground tabs; underlined comparison links;
+  keyboard-focusable code panels; skip link; per-page metadata and an `<h1>` for the
+  playground; `aria-current` on the spec contents. Home and playground now pass axe fully;
+  the only remaining violations are the afw-docs theme’s sidebar list markup and code-block
+  scroll regions on docs/spec pages (upstream). Separately, the playground’s Convert tab
+  crashed on hydration (`props.outcome` briefly null before the parent pushes its derived
+  prop), leaving the right pane empty on every load — now read with the safe fallbacks the
+  page’s own header prescribes, and the tab renders with a clean console.
 - **Playground lossiness/conversion now handles Geometry, Time, and Duration** — the three
   kinds added after the original eleven had no case in `website/lib/lossiness.ts` or
   `website/lib/formats.ts`, so they were reported as surviving every format while YAML/TOML
