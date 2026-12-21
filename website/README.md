@@ -14,9 +14,18 @@ pnpm run build    # static site into dist/ (esdev build, prerendered)
 
 | Setting | Value | Where |
 | :--- | :--- | :--- |
-| Build command | `pnpm install --frozen-lockfile && pnpm run build` | Dashboard |
+| Build command | `bash ../scripts/build-site.sh` | Dashboard |
+| Deploy command | `npx wrangler deploy` | Dashboard |
 | Root directory | `website` | Dashboard |
 | Assets directory | `./dist` | [`wrangler.jsonc`](wrangler.jsonc) |
+| Variables | `SKIP_DEPENDENCY_INSTALL=1` | Dashboard |
+
+The build script (repo root `scripts/build-site.sh`, same pattern as the
+ES-Runtime/tsr sites) installs the pinned esdev binary — it is not an npm
+package and a fresh build host won’t have it — unshallows the clone so
+per-page “Last updated” dates and sitemap `<lastmod>` are per-page rather
+than HEAD’s commit date, then runs the frozen pnpm install and build.
+`ESDEV_VERSION` overrides the pinned esdev release.
 
 ## Layout
 

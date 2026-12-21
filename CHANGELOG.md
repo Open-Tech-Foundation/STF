@@ -34,6 +34,11 @@ the reference implementations may change incompatibly at any time.
   code on the errors page now carries an anchor (`#err-invalid-number`, …) so the
   playground’s error links resolve to the entry; `website/README.md` no longer claims
   YAML/TOML/JSON5/NDJSON conversion is unwired in the playground.
+- **`scripts/build-site.sh` for Cloudflare Workers Builds** — installs the pinned esdev
+  binary (not an npm package, so a fresh build host won’t have it), unshallows the clone for
+  correct per-page “Last updated”/sitemap dates, then runs the frozen install and build.
+  Dashboard settings (root `website`, build `bash ../scripts/build-site.sh`, deploy
+  `npx wrangler deploy`) documented in `website/README.md`.
 - **SEO metadata, share image, and a 404 page** — the root layout now carries the inherited
   metadata defaults (title template “%s — STF”, default description, `og:site_name`, Twitter
   `summary_large_image`, WebSite JSON-LD, favicon/apple-touch-icon links), every route
