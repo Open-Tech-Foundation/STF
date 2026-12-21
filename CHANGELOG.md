@@ -42,7 +42,8 @@ the reference implementations may change incompatibly at any time.
   (`website/app/404.tsx`) through wrangler’s `not_found_handling`, with `html_handling`
   set to `drop-trailing-slash` to match the canonical/sitemap URL form. (The share
   image’s code panel was regenerated with shorter sample lines after the original
-  `BIGINT(9007199254740993)` line overflowed the panel box.)
+  `BIGINT(9007199254740993)` line overflowed the panel box, and the org logo was added
+  in a white chip at top-left.)
 - **Accessibility fixes across the site, and the playground’s blank Convert pane** — an axe
   WCAG A/AA audit (all 12 routes, both themes) found contrast failures, unlabelled controls,
   colour-only links, missing skip link/metadata, and tab widgets without keyboard support.
